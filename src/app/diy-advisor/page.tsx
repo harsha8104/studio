@@ -1,13 +1,12 @@
+// This is a client component to handle form submission and state
+"use client";
+
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Lightbulb, Wrench, ShieldAlert, CheckCircle, AlertTriangle, HelpCircle } from "lucide-react";
 import { getDiyAdvice } from "./actions";
 import { Badge } from "@/components/ui/badge";
-
-// This is a client component to handle form submission and state
-"use client";
-
 import { useState } from "react";
 import type { AiDiyAdvisorOutput } from "@/ai/flows/ai-diy-advisor-flow";
 
