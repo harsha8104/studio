@@ -1,0 +1,24 @@
+export type WorkerProfile = {
+  id: string;
+  name: string;
+  avatarUrl: string;
+  location: string;
+  hourlyRate: number;
+  bio: string;
+  skills: string[];
+  specialties: string[];
+  experience: string;
+  averageRating: number;
+  totalReviews: number;
+  verificationStatus: boolean;
+  licenses: string[];
+  portfolio: { url: string; caption: string; hint: string }[];
+  reviews: {
+    id: string;
+    author: string;
+    rating: number;
+    comment: string;
+    date: string;
+  }[];
+  availability: 'Full-time' | 'Part-time' | 'Weekends only';
+};
