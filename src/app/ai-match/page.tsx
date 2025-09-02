@@ -1,3 +1,5 @@
+"use client";
+
 import { workers } from "@/lib/data";
 import { type WorkerProfile } from "@/lib/types";
 import { getAiMatch } from "./actions";
@@ -6,10 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import WorkerCard from "@/components/worker-card";
 import { Sparkles } from "lucide-react";
-
-// This is a client component to handle form submission and state
-"use client";
-
 import { useState } from "react";
 import type { AiMatchmakerOutput } from "@/ai/flows/ai-matchmaker-flow";
 
