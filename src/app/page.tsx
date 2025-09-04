@@ -26,7 +26,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative h-80 lg:h-[400px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
+          <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
               src="https://picsum.photos/800/600"
               alt="Service professional working on a project"
