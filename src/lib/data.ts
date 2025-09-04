@@ -4,7 +4,7 @@ export const workers: WorkerProfile[] = [
   {
     id: '1',
     name: 'John Doe',
-    avatarUrl: 'https://picsum.photos/seed/john2/200',
+    avatarUrl: 'https://picsum.photos/seed/john3/200',
     location: 'New York, NY',
     hourlyRate: 75,
     bio: 'Licensed Master Plumber with over 15 years of experience in residential and commercial plumbing. No job is too big or too small.',
@@ -16,9 +16,9 @@ export const workers: WorkerProfile[] = [
     verificationStatus: true,
     licenses: ['Master Plumber License #12345'],
     portfolio: [
-      { url: 'https://picsum.photos/seed/plumbing4/400', caption: 'Modern Bathroom Sink', hint: 'bathroom sink' },
-      { url: 'https://picsum.photos/seed/plumbing5/400', caption: 'Water Heater Setup', hint: 'water heater' },
-      { url: 'https://picsum.photos/seed/plumbing6/400', caption: 'Pipe Repair', hint: 'pipe repair' },
+      { url: 'https://picsum.photos/seed/plumbing7/400', caption: 'Modern Bathroom Sink', hint: 'bathroom sink' },
+      { url: 'https://picsum.photos/seed/plumbing8/400', caption: 'Water Heater Setup', hint: 'water heater' },
+      { url: 'https://picsum.photos/seed/plumbing9/400', caption: 'Pipe Repair', hint: 'pipe repair' },
     ],
     reviews: [
       { id: 'r1', author: 'Alice', rating: 5, comment: 'John was fantastic! He fixed our leak in no time. Highly professional and courteous.', date: '2023-10-15' },
@@ -29,7 +29,7 @@ export const workers: WorkerProfile[] = [
   {
     id: '2',
     name: 'Jane Smith',
-    avatarUrl: 'https://picsum.photos/seed/jane2/200',
+    avatarUrl: 'https://picsum.photos/seed/jane3/200',
     location: 'Los Angeles, CA',
     hourlyRate: 90,
     bio: 'Certified Electrician specializing in smart home installations and custom lighting solutions. Passionate about safety and modern technology.',
@@ -41,9 +41,9 @@ export const workers: WorkerProfile[] = [
     verificationStatus: true,
     licenses: ['Certified Electrician #E54321'],
     portfolio: [
-      { url: 'https://picsum.photos/seed/electric4/400', caption: 'Living Room Lighting', hint: 'living room' },
-      { url: 'https://picsum.photos/seed/electric5/400', caption: 'Smart Thermostat', hint: 'thermostat wall' },
-      { url: 'https://picsum.photos/seed/electric6/400', caption: 'Breaker Panel', hint: 'breaker box' },
+      { url: 'https://picsum.photos/seed/electric7/400', caption: 'Living Room Lighting', hint: 'living room' },
+      { url: 'https://picsum.photos/seed/electric8/400', caption: 'Smart Thermostat', hint: 'thermostat wall' },
+      { url: 'https://picsum.photos/seed/electric9/400', caption: 'Breaker Panel', hint: 'breaker box' },
     ],
     reviews: [
       { id: 'r3', author: 'Charlie', rating: 5, comment: 'Jane did an amazing job with our smart home setup. Everything works perfectly!', date: '2023-11-01' },
@@ -53,7 +53,7 @@ export const workers: WorkerProfile[] = [
   {
     id: '3',
     name: 'Mike Johnson',
-    avatarUrl: 'https://picsum.photos/seed/mike2/200',
+    avatarUrl: 'https://picsum.photos/seed/mike3/200',
     location: 'Chicago, IL',
     hourlyRate: 50,
     bio: 'Professional painter with a keen eye for detail and a commitment to quality finishes. I treat every home like it\'s my own.',
@@ -65,9 +65,9 @@ export const workers: WorkerProfile[] = [
     verificationStatus: true,
     licenses: ['Painting Contractor License #P9876'],
     portfolio: [
-      { url: 'https://picsum.photos/seed/paint4/400', caption: 'Bedroom Repaint', hint: 'bedroom painting' },
-      { url: 'https://picsum.photos/seed/paint5/400', caption: 'Exterior Work', hint: 'house exterior' },
-      { url: 'https://picsum.photos/seed/paint6/400', caption: 'Kitchen Cabinets', hint: 'kitchen cabinets' },
+      { url: 'https://picsum.photos/seed/paint7/400', caption: 'Bedroom Repaint', hint: 'bedroom painting' },
+      { url: 'https://picsum.photos/seed/paint8/400', caption: 'Exterior Work', hint: 'house exterior' },
+      { url: 'https://picsum.photos/seed/paint9/400', caption: 'Kitchen Cabinets', hint: 'kitchen cabinets' },
     ],
     reviews: [
       { id: 'r4', author: 'David', rating: 5, comment: 'Mike and his team were incredible. The paint job is flawless.', date: '2023-10-28' },
@@ -77,7 +77,7 @@ export const workers: WorkerProfile[] = [
   {
     id: '4',
     name: 'Emily White',
-    avatarUrl: 'https://picsum.photos/seed/emily2/200',
+    avatarUrl: 'https://picsum.photos/seed/emily3/200',
     location: 'Houston, TX',
     hourlyRate: 65,
     bio: 'All-around handywoman for all your home repair and assembly needs. Efficient, reliable, and friendly service guaranteed.',
@@ -89,9 +89,9 @@ export const workers: WorkerProfile[] = [
     verificationStatus: false,
     licenses: [],
     portfolio: [
-      { url: 'https://picsum.photos/seed/handy4/400', caption: 'Custom Bookshelf', hint: 'bookshelf interior' },
-      { url: 'https://picsum.photos/seed/handy5/400', caption: 'Mounted TV', hint: 'tv wall' },
-      { url: 'https://picsum.photos/seed/handy6/400', caption: 'Deck Staining', hint: 'deck wood' },
+      { url: 'https://picsum.photos/seed/handy7/400', caption: 'Custom Bookshelf', hint: 'bookshelf interior' },
+      { url: 'https://picsum.photos/seed/handy8/400', caption: 'Mounted TV', hint: 'tv wall' },
+      { url: 'https://picsum.photos/seed/handy9/400', caption: 'Deck Staining', hint: 'deck wood' },
     ],
     reviews: [
         { id: 'r5', author: 'Frank', rating: 5, comment: 'Emily assembled all my new furniture in record time. She\'s amazing!', date: '2023-11-05' },
