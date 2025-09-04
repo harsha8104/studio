@@ -28,9 +28,9 @@ export default function Home() {
           </div>
           <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
-              src="https://picsum.photos/800/600"
+              src="https://picsum.photos/seed/workers/1200/800"
               alt="Service professional working on a project"
-              data-ai-hint="professional worker"
+              data-ai-hint="service team"
               fill
               className="object-cover"
              />
