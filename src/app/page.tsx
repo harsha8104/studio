@@ -28,7 +28,7 @@ export default function Home() {
           </div>
           <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
-              src="https://picsum.photos/seed/handshake/1200/800"
+              src="https://picsum.photos/seed/hero-handshake/1200/800"
               alt="A firm handshake symbolizing a trusted agreement"
               data-ai-hint="handshake agreement"
               fill
