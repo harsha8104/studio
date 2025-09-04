@@ -26,10 +26,10 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative h-96 lg:h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
+          <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
-              src="https://picsum.photos/seed/workers/1200/800"
-              alt="Service professional working on a project"
+              src="https://picsum.photos/seed/professionals/1200/800"
+              alt="Team of service professionals"
               data-ai-hint="service team"
               fill
               className="object-cover"
