@@ -1,3 +1,5 @@
+"use client";
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -6,8 +8,11 @@ import { Separator } from "@/components/ui/separator";
 import { Bell, Palette, Lock, User, Languages } from "lucide-react";
 import Link from "next/link";
 import LanguageSwitcher from "@/components/language-switcher";
+import { useTheme } from "next-themes";
 
 export default function SettingsPage() {
+  const { theme, setTheme } = useTheme();
+
   return (
     <div className="container mx-auto max-w-3xl py-12 px-4">
       <h1 className="text-3xl md:text-4xl font-bold mb-8">Settings</h1>
@@ -43,7 +48,11 @@ export default function SettingsPage() {
                 <span className="font-semibold">Dark Mode</span>
                 <p className="text-sm text-muted-foreground">Toggle between light and dark themes.</p>
               </Label>
-              <Switch id="dark-mode-switch" />
+              <Switch
+                id="dark-mode-switch"
+                checked={theme === 'dark'}
+                onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+              />
             </div>
           </CardContent>
         </Card>
