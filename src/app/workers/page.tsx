@@ -9,9 +9,24 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ListFilter, X } from 'lucide-react';
+import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan } from 'lucide-react';
+import Link from 'next/link';
+import Image from 'next/image';
+
 
 const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
+
+const serviceCategories = [
+  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", iconUrl: "https://t4.ftcdn.net/jpg/05/58/61/80/360_F_558618034_mCImS6fgm5c2yT2sGd3gO9aJzst0M3g0.jpg", hint: "woman salon" },
+  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", iconUrl: "https://t4.ftcdn.net/jpg/02/11/49/22/360_F_211492237_tE5rD9G4a1Vq1s51iA6sS3iA6i2u3W3X.jpg", hint: "man salon" },
+  { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
+  { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
+  { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer },
+  { name: "Water Purifier", href: "/workers?skill=Appliance%20Repair", icon: Droplets },
+  { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush },
+  { name: "Wall Makeover", href: "/workers?skill=Carpentry", iconUrl: "https://t4.ftcdn.net/jpg/05/85/91/37/360_F_585913749_09W2z3b0n2tI36b1sB2c3cWbC9q9a3aX.jpg", hint: "wall panels" },
+];
+
 
 export default function WorkersPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -21,7 +36,8 @@ export default function WorkersPage() {
 
   const filteredWorkers = useMemo(() => {
     return allWorkers.filter(worker => {
-      const matchesSearch = worker.name.toLowerCase().includes(searchTerm.toLowerCase()) || worker.location.toLowerCase().includes(searchTerm.toLowerCase());
+      const searchLower = searchTerm.toLowerCase();
+      const matchesSearch = worker.name.toLowerCase().includes(searchLower) || worker.location.toLowerCase().includes(searchLower) || worker.skills.some(s => s.toLowerCase().includes(searchLower));
       const matchesSkill = selectedSkill === 'all' || worker.skills.includes(selectedSkill);
       const matchesRate = worker.hourlyRate <= maxRate;
       const matchesRating = worker.averageRating >= minRating;
@@ -37,9 +53,38 @@ export default function WorkersPage() {
   };
   
   const hasActiveFilters = searchTerm || selectedSkill !== 'all' || maxRate < 5000 || minRating > 0;
+  
+  const handleCategoryClick = (skill: string) => {
+    setSearchTerm(''); // Reset search term
+    setSelectedSkill(skill);
+  };
+
 
   return (
     <div className="container mx-auto py-12 px-4">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl font-bold">What are you looking for?</h1>
+      </div>
+
+      {/* Category Section */}
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
+        {serviceCategories.map((category) => (
+           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group">
+              <Card className="p-4 md:p-6 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70">
+                {category.icon ? (
+                  <category.icon className="h-12 w-12 text-primary mb-2" />
+                ) : (
+                  <div className="relative h-16 w-16 mb-2">
+                    <Image src={category.iconUrl!} alt={category.name} fill className="object-contain" data-ai-hint={category.hint} />
+                  </div>
+                )}
+              </Card>
+              <h3 className="mt-3 font-semibold text-sm md:text-base text-foreground group-hover:text-primary transition-colors">{category.name}</h3>
+           </button>
+        ))}
+      </div>
+
+
       <div className="text-center mb-8">
         <h1 className="text-4xl font-bold">Worker Directory</h1>
         <p className="text-lg text-muted-foreground mt-2">Find the perfect professional for your needs.</p>
@@ -51,7 +96,7 @@ export default function WorkersPage() {
             <div className="relative lg:col-span-2">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
               <Input
-                placeholder="Search by name or location..."
+                placeholder="Search by name, location, or skill..."
                 value={searchTerm}
                 onChange={e => setSearchTerm(e.target.value)}
                 className="pl-10"
@@ -88,7 +133,7 @@ export default function WorkersPage() {
                 max={5}
                 step={0.5}
                 value={[minRating]}
-                onValueChange={value => setMinRating(value[0])}
+                onValue-change={value => setMinRating(value[0])}
               />
             </div>
           </div>
