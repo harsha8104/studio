@@ -16,7 +16,7 @@ const footerLinks = {
     { name: "Careers", href: "#" },
   ],
   customers: [
-    { name: "UC reviews", href: "#" },
+    { name: "seva setu reviews", href: "#" },
     { name: "Categories near you", href: "#" },
     { name: "Contact us", href: "#" },
   ],
