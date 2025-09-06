@@ -40,7 +40,7 @@ export default function Header() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
             <SevaSetuLogo className="h-6 w-6 text-primary" />
-            <span className="font-bold text-lg hidden sm:inline-block">Seva Setu</span>
+            <span className="font-bold text-xl hidden sm:inline-block">Seva Setu</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             <NavLinks />
