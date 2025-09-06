@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Bot, Star } from 'lucide-react';
+import { Bot, Star, ShieldAlert } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { testimonials } from '@/lib/data';
@@ -86,11 +86,11 @@ export default function Home() {
               Whether you're looking to hire, seeking advice, or need instant help, our platform has everything you need at your fingertips.
             </p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://picsum.photos/seed/construction-worker/600/400"
-                    alt="A professional worker on a construction site"
+                    src="https://images.unsplash.com/photo-1581888224137-dea6928645b4?q=80&w=600&h=400&auto=format&fit=crop"
+                    alt="A professional worker with tools"
                     width={600}
                     height={400}
                     className="w-full h-48 object-cover"
@@ -121,9 +121,9 @@ export default function Home() {
                  <Button variant="link" asChild className="mt-4"><Link href="/diy-advisor">Get Advice &rarr;</Link></Button>
               </CardContent>
             </Card>
-            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
+             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://picsum.photos/seed/ai-brain/600/400"
+                    src="https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=600&h=400&auto=format&fit=crop"
                     alt="Abstract AI brain"
                     width={600}
                     height={400}
@@ -136,6 +136,23 @@ export default function Home() {
               <CardContent className="text-center">
                 <p>Use our AI Matchmaker to find the best professional for your job, or chat with our assistant for instant platform support.</p>
                  <Button variant="link" asChild className="mt-4"><Link href="/ai-match">Try AI Match &rarr;</Link></Button>
+              </CardContent>
+            </Card>
+            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden border-2 border-destructive/50">
+                <Image
+                    src="https://picsum.photos/seed/emergency/600/400"
+                    alt="Emergency vehicle lights"
+                    width={600}
+                    height={400}
+                    className="w-full h-48 object-cover"
+                    data-ai-hint="siren light"
+                />
+              <CardHeader className="text-center">
+                <CardTitle className="text-destructive flex items-center justify-center gap-2"> <ShieldAlert/> Emergency?</CardTitle>
+              </CardHeader>
+              <CardContent className="text-center">
+                <p>Have an urgent problem? Our SOS mode connects you with the nearest available pro in minutes.</p>
+                 <Button variant="destructive" asChild className="mt-4"><Link href="/emergency">SOS Mode &rarr;</Link></Button>
               </CardContent>
             </Card>
           </div>
