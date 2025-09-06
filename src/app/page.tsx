@@ -1,7 +1,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Hammer, Lightbulb, Bot, Star } from 'lucide-react';
+import { Bot, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { testimonials } from '@/lib/data';
@@ -87,36 +87,51 @@ export default function Home() {
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
-            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80">
-              <CardHeader className="items-center text-center">
-                <div className="bg-primary/10 p-4 rounded-full">
-                  <Hammer className="h-8 w-8 text-primary" />
-                </div>
-                <CardTitle className="mt-4">Find a Pro</CardTitle>
+            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
+                <Image
+                    src="https://picsum.photos/seed/find-pro/600/400"
+                    alt="Tools for professionals"
+                    width={600}
+                    height={400}
+                    className="w-full h-48 object-cover"
+                    data-ai-hint="tools person"
+                />
+              <CardHeader className="text-center">
+                <CardTitle>Find a Pro</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p>Browse our directory of vetted professionals. Filter by skill, budget, and location to find your perfect match.</p>
                  <Button variant="link" asChild className="mt-4"><Link href="/workers">Explore Directory &rarr;</Link></Button>
               </CardContent>
             </Card>
-            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80">
-              <CardHeader className="items-center text-center">
-                <div className="bg-primary/10 p-4 rounded-full">
-                  <Lightbulb className="h-8 w-8 text-primary" />
-                </div>
-                <CardTitle className="mt-4">To DIY or Not?</CardTitle>
+            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
+                <Image
+                    src="https://picsum.photos/seed/diy-advice/600/400"
+                    alt="Person looking at instructions"
+                    width={600}
+                    height={400}
+                    className="w-full h-48 object-cover"
+                    data-ai-hint="person thinking"
+                />
+              <CardHeader className="text-center">
+                <CardTitle>To DIY or Not?</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p>Not sure if you should call for help? Our AI DIY Advisor provides you with expert guidance, steps, and safety warnings.</p>
                  <Button variant="link" asChild className="mt-4"><Link href="/diy-advisor">Get Advice &rarr;</Link></Button>
               </CardContent>
             </Card>
-            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80">
-              <CardHeader className="items-center text-center">
-                <div className="bg-primary/10 p-4 rounded-full">
-                  <Bot className="h-8 w-8 text-primary" />
-                </div>
-                <CardTitle className="mt-4">AI-Powered Assistance</CardTitle>
+            <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
+                <Image
+                    src="https://picsum.photos/seed/ai-assist/600/400"
+                    alt="AI robot assistant"
+                    width={600}
+                    height={400}
+                    className="w-full h-48 object-cover"
+                    data-ai-hint="robot abstract"
+                />
+              <CardHeader className="text-center">
+                <CardTitle>AI-Powered Assistance</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
                 <p>Use our AI Matchmaker to find the best professional for your job, or chat with our assistant for instant platform support.</p>
