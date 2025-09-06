@@ -97,7 +97,92 @@ export const workers: WorkerProfile[] = [
         { id: 'r5', author: 'Rohan', rating: 5, comment: 'Ananya assembled all my new furniture in record time. She\'s amazing!', date: '2023-11-05' },
     ],
     availability: 'Part-time',
-  }
+  },
+  ...Array.from({ length: 96 }, (_, i) => {
+    const id = (i + 5).toString();
+    const names = [
+      'Ravi Kumar', 'Lakshmi Patel', 'Suresh Menon', 'Geetha Rao', 'Prakash Nair', 'Sita Iyer',
+      'Murali Krishna', 'Deepa Reddy', 'Ganesh Pillai', 'Kavita Kumar', 'Vijay Mohan', 'Anitha Shenoy',
+      'Santosh Hegde', 'Meenakshi Murthy', 'Hari Prasad', 'Vanitha Bhat', 'Karthik Rao', 'Pooja Menon',
+      'Srinivas Gupta', 'Jayanthi Reddy', 'Bala Subramanian', 'Latha Nair', 'Rajesh Iyer', 'Shanti Pillai',
+      'Anand Sharma', 'Sudha Murthy', 'Krishna Kumar', 'Radha Menon', 'Gopalakrishna Reddy', 'Sarala Devi',
+      'Mohan Rao', 'Usha Rani', 'Nagesh Bhat', 'Sumathi Nair', 'Venkatesh Iyer', 'Girija Prasad',
+      'Chandra Shekhar', 'Nirmala Rao', 'Satish Kumar', 'Leela Menon', 'Madan Mohan', 'Gayathri Reddy',
+      'Ramesh Pillai', 'Shobha Hegde', 'Ashok Kumar', 'Jyothi Sharma', 'Sridhar Rao', 'Kamala Murthy',
+      'Diwakar Nair', 'Amrita Iyer', 'Jagadish Prasad', 'Vimala Bhat', 'Kiran Kumar', 'Padma Menon',
+      'Harish Reddy', 'Swathi Pillai', 'Eshwar Rao', 'Nandini Sharma', 'Praveen Kumar', 'Renuka Murthy',
+      'Thirupathi aiah', 'Vani Shree', 'Mahesh Kumar', 'Indira Devi', 'Ramakrishna Reddy', 'Sujatha Rao',
+      'Sai Kumar', 'Bhargavi Menon', 'Lokesh Nair', 'Swarna Latha', 'Tilak Varma', 'Parvathi Iyer',
+      'Arun Kumar', 'Divya Reddy', 'Bhaskar Rao', 'Meena Pillai', 'Dinesh Kumar', 'Shailaja Hegde',
+      'Kishore Sharma', 'Ranjani Murthy', 'Uday Kumar', 'Varalakshmi Rao', 'Naresh Menon', 'Tejaswini Iyer',
+      'Pradeep Kumar', 'Anuradha Reddy', 'Sunil Kumar', 'Vasudha Nair', 'Ranjith Kumar', 'Srilatha Pillai',
+      'Sudhakar Rao', 'Madhuri Sharma', 'Chiranjeevi Kumar', 'Sowmya Murthy', 'Trinadh Rao', 'Rajeshwari'
+    ];
+    const locations = [
+      'Visakhapatnam, AP', 'Vijayawada, AP', 'Tirupati, AP', 'Guntur, AP',
+      'Bengaluru, KA', 'Mysuru, KA', 'Mangaluru, KA', 'Hubballi, KA',
+      'Kochi, KL', 'Thiruvananthapuram, KL', 'Kozhikode, KL', 'Thrissur, KL',
+      'Chennai, TN', 'Coimbatore, TN', 'Madurai, TN', 'Tiruchirappalli, TN',
+      'Hyderabad, TG', 'Warangal, TG', 'Nizamabad, TG', 'Karimnagar, TG',
+      'Puducherry, PY'
+    ];
+    const skills = [
+      ['Plumbing', 'Pipe Fitting', 'Drain Cleaning'],
+      ['Electrical Wiring', 'Lighting Installation', 'Fan Installation'],
+      ['Interior Painting', 'Exterior Painting', 'Wall Texture'],
+      ['Furniture Assembly', 'TV Mounting', 'General Repairs'],
+      ['Carpentry', 'Wood Polishing', 'Cabinet Making'],
+      ['AC Service & Repair', 'AC Installation', 'AC Uninstallation'],
+      ['Appliance Repair', 'Washing Machine Repair', 'Refrigerator Repair'],
+      ['Pest Control', 'Termite Control', 'Bed Bug Control'],
+      ['Home Cleaning', 'Deep Cleaning', 'Bathroom Cleaning'],
+      ['Waterproofing', 'Terrace Waterproofing', 'Bathroom Waterproofing'],
+    ];
+    const specialties = [
+      ['Emergency Repairs', 'Leak Detection'],
+      ['Smart Home Setup', 'Panel Upgrades'],
+      ['Faux Finishes', 'Decorative Painting'],
+      ['Custom Shelving', 'Deck Repair'],
+      ['Custom Furniture', 'Door Repair'],
+      ['AC Gas Refilling', 'AC PCB Repair'],
+      ['Microwave Repair', 'Geyser Repair'],
+      ['Cockroach Control', 'Rodent Control'],
+      ['Kitchen Cleaning', 'Sofa Cleaning'],
+      ['Basement Waterproofing', 'Wall Dampness Treatment'],
+    ];
+    const availabilities: ('Full-time' | 'Part-time' | 'Weekends only')[] = ['Full-time', 'Part-time', 'Weekends only'];
+    const random = (arr: any[]) => arr[Math.floor(Math.random() * arr.length)];
+    const hourlyRate = Math.floor(Math.random() * (3000 - 800 + 1)) + 800;
+    const averageRating = Math.round((Math.random() * (5 - 3.5) + 3.5) * 10) / 10;
+    const totalReviews = Math.floor(Math.random() * 200) + 10;
+
+    const workerSkills = random(skills);
+
+    return {
+      id,
+      name: names[i % names.length],
+      avatarUrl: `https://picsum.photos/seed/worker-${id}/200`,
+      location: random(locations),
+      hourlyRate,
+      bio: `Experienced and reliable professional specializing in ${workerSkills.join(', ')}. Committed to providing top-notch service and customer satisfaction.`,
+      skills: workerSkills,
+      specialties: random(specialties),
+      experience: `${Math.floor(Math.random() * 18) + 2} Years Experience`,
+      averageRating,
+      totalReviews,
+      verificationStatus: Math.random() > 0.3,
+      licenses: Math.random() > 0.5 ? [`Trade License #${Math.floor(Math.random() * 90000) + 10000}`] : [],
+      portfolio: [
+        { url: `https://picsum.photos/seed/work-${id}-a/400`, caption: 'Recent Project', hint: 'home repair' },
+        { url: `https://picsum.photos/seed/work-${id}-b/400`, caption: 'Completed Work', hint: 'construction work' },
+        { url: `https://picsum.photos/seed/work-${id}-c/400`, caption: 'Customer Site', hint: 'house interior' },
+      ],
+      reviews: [
+        { id: `r-${id}-1`, author: random(['Sanjay', 'Priya', 'Amit', 'Sunita']), rating: Math.round((Math.random() * (5 - 4) + 4) * 10) / 10, comment: 'Did a great job, very efficient and professional.', date: `2023-0${Math.floor(Math.random() * 9) + 1}-${Math.floor(Math.random() * 28) + 1}` },
+      ],
+      availability: random(availabilities),
+    };
+  })
 ];
 
 export const testimonials: Testimonial[] = [
