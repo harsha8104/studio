@@ -6,7 +6,7 @@ import { SevaSetuLogo } from "@/components/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu } from "lucide-react"
+import { Menu, Settings } from "lucide-react"
 
 const navItems = [
   { href: "/workers", label: "Workers" },
@@ -54,6 +54,13 @@ export default function Header() {
           <Button asChild>
             <Link href="/signup">Sign Up</Link>
           </Button>
+           <Link href="/settings" className={cn(
+            "transition-colors hover:text-foreground/80",
+            pathname === "/settings" ? "text-foreground" : "text-foreground/60"
+          )}>
+            <Settings className="h-5 w-5" />
+            <span className="sr-only">Settings</span>
+          </Link>
         </div>
 
         {/* Mobile Menu */}
@@ -73,6 +80,10 @@ export default function Header() {
                 </Link>
                 <nav className="flex flex-col gap-6 text-lg font-medium">
                   <NavLinks />
+                   <Link href="/settings" className={cn(
+                    "transition-colors hover:text-foreground/80",
+                    pathname === "/settings" ? "text-foreground" : "text-foreground/60"
+                    )}>Settings</Link>
                 </nav>
                 <div className="mt-auto flex flex-col gap-2">
                   <Button variant="outline" asChild>
