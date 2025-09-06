@@ -42,7 +42,7 @@ export default function Header() {
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
             <SevaSetuLogo className="h-8 w-8 text-primary" />
-            <span className="font-bold text-3xl hidden sm:inline-block text-primary">Seva Setu</span>
+            <span className="text-3xl hidden sm:inline-block text-primary">Seva <span className="font-bold">Setu</span></span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
             <NavLinks />
@@ -85,7 +85,7 @@ export default function Header() {
               <div className="flex flex-col h-full py-6">
                 <Link href="/" className="flex items-center gap-2 mb-8">
                   <SevaSetuLogo className="h-6 w-6 text-primary" />
-                  <span className="font-bold text-lg">Seva Setu</span>
+                  <span className="text-lg">Seva <span className="font-bold">Setu</span></span>
                 </Link>
                 <nav className="flex flex-col gap-6 text-lg font-medium">
                   <NavLinks />
