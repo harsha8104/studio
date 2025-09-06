@@ -1,5 +1,6 @@
-"use client";
 
+"use client";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
@@ -12,7 +13,15 @@ import { useTheme } from "next-themes";
 
 export default function SettingsPage() {
   const { theme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
 
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) {
+    return null; 
+  }
   return (
     <div className="container mx-auto max-w-3xl py-12 px-4">
       <h1 className="text-3xl md:text-4xl font-bold mb-8">Settings</h1>
