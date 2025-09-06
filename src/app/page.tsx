@@ -123,12 +123,12 @@ export default function Home() {
             </Card>
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://picsum.photos/seed/ai-assist/600/400"
-                    alt="AI robot assistant"
+                    src="https://picsum.photos/seed/ai-brain/600/400"
+                    alt="Abstract AI brain"
                     width={600}
                     height={400}
                     className="w-full h-48 object-cover"
-                    data-ai-hint="robot abstract"
+                    data-ai-hint="ai abstract"
                 />
               <CardHeader className="text-center">
                 <CardTitle>AI-Powered Assistance</CardTitle>
