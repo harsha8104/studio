@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Hammer, Lightbulb, Bot, Star } from 'lucide-react';
@@ -15,24 +16,24 @@ export default function Home() {
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center px-4 py-20 md:py-32">
           <div className="flex flex-col gap-4 text-center lg:text-left">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
-              మీరు విశ్వసించగల సేవా వారధి
+              The Bridge to Service You Can Trust
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0">
-              సేవా సేతు మిమ్మల్ని నమ్మకమైన, నైపుణ్యం కలిగిన మరియు ధృవీకరించబడిన గృహ సేవా నిపుణులతో కలుపుతుంది. మీ ఉద్యోగానికి సరైన వ్యక్తిని కనుగొనండి, అవాంతరాలు లేకుండా.
+              Seva Setu connects you with reliable, skilled, and verified home service professionals. Find the right person for your job, hassle-free.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-4 justify-center lg:justify-start">
               <Button asChild size="lg" className="shadow-lg">
-                <Link href="/workers">నిపుణుడిని కనుగొనండి</Link>
+                <Link href="/workers">Find a Professional</Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="shadow-lg">
-                <Link href="/ai-match">AI మ్యాచ్‌మేకర్‌ను ఉపయోగించండి</Link>
+                <Link href="/ai-match">Use AI Matchmaker</Link>
               </Button>
             </div>
           </div>
           <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
               src="https://picsum.photos/seed/home-hero/1200/800"
-              alt="విశ్వసనీయ ఒప్పందానికి ప్రతీకగా గట్టి కరచాలనం"
+              alt="A firm handshake symbolizing a trusted agreement"
               data-ai-hint="handshake agreement"
               fill
               className="object-cover"
@@ -45,9 +46,9 @@ export default function Home() {
       <section className="w-full py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">సేవా సేతు మీ కోసం ఎలా పనిచేస్తుంది</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">How Seva Setu Works for You</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
-              మీరు నియమించుకోవాలని చూస్తున్నా, సలహా కోరుతున్నా, లేదా తక్షణ సహాయం కావాలన్నా, మా ప్లాట్‌ఫారమ్‌లో మీకు కావలసినవన్నీ మీ చేతివేళ్ల వద్ద ఉన్నాయి.
+              Whether you're looking to hire, seeking advice, or need instant help, our platform has everything you need at your fingertips.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -56,11 +57,11 @@ export default function Home() {
                 <div className="bg-primary/10 p-4 rounded-full">
                   <Hammer className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="mt-4">నిపుణుడిని కనుగొనండి</CardTitle>
+                <CardTitle className="mt-4">Find a Pro</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                <p>మా పరిశీలించిన నిపుణుల డైరెక్టరీని బ్రౌజ్ చేయండి. మీ ఖచ్చితమైన సరిపోలికను కనుగొనడానికి నైపుణ్యం, బడ్జెట్ మరియు స్థానం ద్వారా ఫిల్టర్ చేయండి.</p>
-                 <Button variant="link" asChild className="mt-4"><Link href="/workers">డైరెక్టరీని అన్వేషించండి &rarr;</Link></Button>
+                <p>Browse our directory of vetted professionals. Filter by skill, budget, and location to find your perfect match.</p>
+                 <Button variant="link" asChild className="mt-4"><Link href="/workers">Explore Directory &rarr;</Link></Button>
               </CardContent>
             </Card>
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl">
@@ -68,11 +69,11 @@ export default function Home() {
                 <div className="bg-primary/10 p-4 rounded-full">
                   <Lightbulb className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="mt-4">DIY లేదా కాదు?</CardTitle>
+                <CardTitle className="mt-4">To DIY or Not?</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                <p>మీరు సహాయం తీసుకోవాలా వద్దా అని ఖచ్చితంగా తెలియదా? మా AI DIY సలహాదారు మీకు నిపుణుల మార్గదర్శకత్వం, దశలు మరియు భద్రతా హెచ్చరికలను అందిస్తుంది.</p>
-                 <Button variant="link" asChild className="mt-4"><Link href="/diy-advisor">సలహా పొందండి &rarr;</Link></Button>
+                <p>Not sure if you should call for help? Our AI DIY Advisor provides you with expert guidance, steps, and safety warnings.</p>
+                 <Button variant="link" asChild className="mt-4"><Link href="/diy-advisor">Get Advice &rarr;</Link></Button>
               </CardContent>
             </Card>
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl">
@@ -80,11 +81,11 @@ export default function Home() {
                 <div className="bg-primary/10 p-4 rounded-full">
                   <Bot className="h-8 w-8 text-primary" />
                 </div>
-                <CardTitle className="mt-4">AI- శక్తితో పనిచేసే సహాయం</CardTitle>
+                <CardTitle className="mt-4">AI-Powered Assistance</CardTitle>
               </CardHeader>
               <CardContent className="text-center">
-                <p>మీ ఉద్యోగానికి ఉత్తమ నిపుణుడిని కనుగొనడానికి మా AI మ్యాచ్‌మేకర్‌ను ఉపయోగించండి లేదా తక్షణ ప్లాట్‌ఫారమ్ మద్దతు కోసం మా సహాయకుడితో చాట్ చేయండి.</p>
-                 <Button variant="link" asChild className="mt-4"><Link href="/ai-match">AI మ్యాచ్ ప్రయత్నించండి &rarr;</Link></Button>
+                <p>Use our AI Matchmaker to find the best professional for your job, or chat with our assistant for instant platform support.</p>
+                 <Button variant="link" asChild className="mt-4"><Link href="/ai-match">Try AI Match &rarr;</Link></Button>
               </CardContent>
             </Card>
           </div>
@@ -95,9 +96,9 @@ export default function Home() {
       <section className="w-full py-16 md:py-24 bg-secondary/50">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold">గృహ యజమానులచే విశ్వసించబడింది</h2>
+            <h2 className="text-3xl md:text-4xl font-bold">Trusted by Homeowners</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
-              సేవా సేతు నిపుణులతో వారి అనుభవం గురించి మా వినియోగదారులు ఏమి చెబుతున్నారో చూడండి.
+              See what our users are saying about their experience with Seva Setu professionals.
             </p>
           </div>
           <Carousel
