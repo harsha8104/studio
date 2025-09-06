@@ -1,5 +1,5 @@
-import { SevaSetuLogo } from "@/components/icons";
-import { Twitter, Github, Facebook, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
+
+import { Hammer, Twitter, Github, Facebook, Instagram, Linkedin, Mail, Phone } from 'lucide-react';
 import Link from 'next/link';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
@@ -88,7 +88,7 @@ export default function Footer() {
 
         <div className="border-t mt-8 pt-6 flex flex-col md:flex-row justify-between items-center text-sm text-muted-foreground">
              <div className="flex items-center gap-2 mb-4 md:mb-0">
-                <SevaSetuLogo className="h-6 w-6 text-primary" />
+                <Hammer className="h-6 w-6 text-primary" />
                 <span className="font-bold">Seva Setu</span>
                  <p className="md:ml-4">© {new Date().getFullYear()} Seva Setu. All rights reserved.</p>
             </div>

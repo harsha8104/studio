@@ -3,11 +3,10 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { SevaSetuLogo } from "@/components/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Settings, User } from "lucide-react"
+import { Menu, Settings, User, Hammer } from "lucide-react"
 
 const navItems = [
   { href: "/workers", label: "Workers" },
@@ -43,7 +42,7 @@ export default function HeaderClient() {
       <div className="container flex h-16 items-center justify-between">
         <div className="flex items-center gap-6">
           <Link href="/" className="flex items-center gap-2">
-            <SevaSetuLogo className="h-8 w-8 text-primary" />
+            <Hammer className="h-8 w-8 text-primary" />
             <span className="text-3xl hidden sm:inline-block font-bold">Seva Setu</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium">
@@ -86,7 +85,7 @@ export default function HeaderClient() {
             <SheetContent side="left">
               <div className="flex flex-col h-full py-6">
                 <Link href="/" className="flex items-center gap-2 mb-8">
-                  <SevaSetuLogo className="h-6 w-6 text-primary" />
+                  <Hammer className="h-6 w-6 text-primary" />
                   <span className="text-lg font-bold">Seva Setu</span>
                 </Link>
                 <nav className="flex flex-col gap-6 text-lg font-medium">
