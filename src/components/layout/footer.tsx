@@ -15,7 +15,7 @@ const footerLinks = {
     { name: "Contact us", href: "#" },
   ],
   professionals: [
-    { name: "Register as a professional", href: "#" },
+    { name: "Register as a professional", href: "https://docs.google.com/forms", target: "_blank", rel: "noopener noreferrer" },
   ],
 };
 
@@ -59,7 +59,7 @@ export default function Footer() {
               <ul className="space-y-2">
                 {footerLinks.professionals.map((link) => (
                     <li key={link.name}>
-                        <Link href={link.href} className="text-sm text-muted-foreground hover:text-primary transition-colors">
+                        <Link href={link.href} target={link.target} rel={link.rel} className="text-sm text-muted-foreground hover:text-primary transition-colors">
                             {link.name}
                         </Link>
                     </li>
