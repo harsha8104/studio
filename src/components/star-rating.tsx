@@ -1,5 +1,8 @@
+"use client";
+
 import { Star, StarHalf, StarOff } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { useState, useEffect } from 'react';
 
 type StarRatingProps = {
   rating: number;
@@ -8,6 +11,23 @@ type StarRatingProps = {
 };
 
 export default function StarRating({ rating, totalStars = 5, className }: StarRatingProps) {
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
+
+  if (!isMounted) {
+    // Render a placeholder or null on the server
+    return (
+        <div className={cn('flex items-center gap-0.5 text-gray-300', className)}>
+            {[...Array(totalStars)].map((_, i) => (
+                <Star key={`placeholder-${i}`} className="h-4 w-4 fill-current" />
+            ))}
+        </div>
+    );
+  }
+
   const fullStars = Math.floor(rating);
   const halfStar = rating % 1 >= 0.5;
   const emptyStars = totalStars - fullStars - (halfStar ? 1 : 0);
