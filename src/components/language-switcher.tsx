@@ -31,11 +31,17 @@ export default function LanguageSwitcher() {
   // This is a placeholder for the actual implementation.
   const handleLanguageChange = (value: string) => {
     setSelectedLanguage(value);
-    console.log("Language changed to:", value);
+    console.log("Language selected:", value);
+    console.log("NOTE: This is a UI placeholder. A full translation requires an i18n library like 'next-i18next'.");
     // To fully implement translations, you would typically use a library
     // like `next-i18next` or `react-i18next`. You would then use its
     // functions here to change the application's locale and store the
     // user's preference in localStorage or a cookie.
+
+    // For example, with `next-i18next`, you might use the `useRouter` hook:
+    // import { useRouter } from 'next/router';
+    // const router = useRouter();
+    // router.push(router.pathname, router.asPath, { locale: value });
   };
 
   return (
