@@ -22,3 +22,12 @@ export type WorkerProfile = {
   }[];
   availability: 'Full-time' | 'Part-time' | 'Weekends only';
 };
+
+export type Testimonial = {
+    id: string;
+    name: string;
+    location: string;
+    avatarUrl: string;
+    rating: number;
+    quote: string;
+}

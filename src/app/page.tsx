@@ -1,8 +1,11 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Hammer, Lightbulb, Bot } from 'lucide-react';
+import { Hammer, Lightbulb, Bot, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
+import { testimonials } from '@/lib/data';
+import TestimonialCard from '@/components/testimonial-card';
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
 
 export default function Home() {
   return (
@@ -21,14 +24,14 @@ export default function Home() {
               <Button asChild size="lg" className="shadow-lg">
                 <Link href="/workers">Find a Pro</Link>
               </Button>
-              <Button asChild size="lg" variant="secondary" className="shadow-lg">
+              <Button asChild size="lg" variant="outline" className="shadow-lg">
                 <Link href="/ai-match">Use AI Matchmaker</Link>
               </Button>
             </div>
           </div>
           <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
-              src="https://picsum.photos/seed/hero-handshake/1200/800"
+              src="https://picsum.photos/seed/home-hero/1200/800"
               alt="A firm handshake symbolizing a trusted agreement"
               data-ai-hint="handshake agreement"
               fill
@@ -85,6 +88,37 @@ export default function Home() {
               </CardContent>
             </Card>
           </div>
+        </div>
+      </section>
+
+      {/* Testimonials Section */}
+      <section className="w-full py-16 md:py-24 bg-secondary/50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold">Trusted by Homeowners</h2>
+            <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
+              See what our users are saying about their experience with Seva Setu professionals.
+            </p>
+          </div>
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {testimonials.map((testimonial) => (
+                <CarouselItem key={testimonial.id} className="md:basis-1/2 lg:basis-1/3">
+                  <div className="p-1 h-full">
+                    <TestimonialCard testimonial={testimonial} />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden sm:flex" />
+            <CarouselNext className="hidden sm:flex" />
+          </Carousel>
         </div>
       </section>
     </div>
