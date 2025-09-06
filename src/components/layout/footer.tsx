@@ -38,7 +38,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-muted-foreground"/>
-                <span className="text-sm">+1 (555) 123-4567</span>
+                <span className="text-sm">7093528048</span>
               </div>
           </div>
 
