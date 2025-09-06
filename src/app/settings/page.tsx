@@ -164,11 +164,14 @@ export default function SettingsPage() {
           <CardContent>
             <div className="space-y-2 mb-6">
               {helpTopics.map((topic, index) => (
-                 <Link href="#" key={index} className="flex items-center p-3 rounded-lg hover:bg-secondary/50 transition-colors border-b">
+                 <div key={index} className="flex items-center p-3 rounded-lg hover:bg-secondary/50 transition-colors border-b">
                       <topic.icon className="w-5 h-5 mr-3 text-primary" />
-                      <span className="flex-grow font-medium text-sm">{topic.title}</span>
+                      <div className="flex-grow">
+                        <p className="font-medium text-sm">{topic.title}</p>
+                        <p className="text-xs text-muted-foreground">{topic.description}</p>
+                      </div>
                       <ChevronRight className="w-4 h-4 text-muted-foreground" />
-                 </Link>
+                 </div>
               ))}
             </div>
             <Separator />
