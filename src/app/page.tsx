@@ -16,7 +16,8 @@ export default function Home() {
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center px-4 py-20 md:py-32">
           <div className="flex flex-col gap-4 text-center lg:text-left">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
-              The Bridge to Service You Can Trust
+              <span className="block">Seva Setu</span>
+              <span className="block text-2xl md:text-4xl text-muted-foreground font-normal mt-2">The Bridge to Service You Can Trust</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0">
               Seva Setu connects you with reliable, skilled, and verified home service professionals. Find the right person for your job, hassle-free.
