@@ -133,7 +133,7 @@ export default function WorkersPage() {
                 max={5}
                 step={0.5}
                 value={[minRating]}
-                onValue-change={value => setMinRating(value[0])}
+                onValueChange={value => setMinRating(value[0])}
               />
             </div>
           </div>
