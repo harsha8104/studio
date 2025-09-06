@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link"
@@ -12,6 +13,7 @@ const navItems = [
   { href: "/workers", label: "Workers" },
   { href: "/ai-match", label: "AI Match" },
   { href: "/diy-advisor", label: "DIY Advisor" },
+  { href: "/help", label: "Help" },
 ];
 
 export default function Header() {
@@ -55,7 +57,7 @@ export default function Header() {
             <Link href="/signup">Sign Up</Link>
           </Button>
            <Link href="/settings" className={cn(
-            "transition-colors hover:text-foreground/80",
+            "transition-colors hover:text-foreground/80 ml-4",
             pathname === "/settings" ? "text-foreground" : "text-foreground/60"
           )}>
             <Settings className="h-5 w-5" />
