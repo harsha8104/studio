@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle2, Star, MapPin, DollarSign, Award, MessageSquare } from 'lucide-react';
+import { CheckCircle2, Star, MapPin, Award, MessageSquare } from 'lucide-react';
 import StarRating from '@/components/star-rating';
 import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
@@ -49,7 +49,7 @@ export default function WorkerProfilePage({ params }: WorkerProfilePageProps) {
                                         <Star className="w-4 h-4" /> {worker.averageRating.toFixed(1)} ({worker.totalReviews} reviews)
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <DollarSign className="w-4 h-4" /> {worker.hourlyRate}/hr
+                                        <span className="font-bold">₹</span> {worker.hourlyRate}/hr
                                     </div>
                                 </div>
                                 <p className="mt-4 text-foreground/80">{worker.bio}</p>
@@ -132,7 +132,7 @@ export default function WorkerProfilePage({ params }: WorkerProfilePageProps) {
                 <div className="lg:col-span-1 space-y-6">
                     <Card className="shadow-lg sticky top-24">
                         <CardHeader>
-                            <CardTitle className="text-center text-2xl">${worker.hourlyRate}<span className="text-base font-normal text-muted-foreground">/hour</span></CardTitle>
+                            <CardTitle className="text-center text-2xl">₹{worker.hourlyRate}<span className="text-base font-normal text-muted-foreground">/hour</span></CardTitle>
                         </CardHeader>
                         <CardContent className="flex flex-col items-center">
                             <p className="text-muted-foreground text-sm text-center mb-4">Check availability and book your service.</p>

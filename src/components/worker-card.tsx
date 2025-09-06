@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import StarRating from './star-rating';
 import { Button } from './ui/button';
-import { MapPin, DollarSign, CheckCircle2 } from 'lucide-react';
+import { MapPin, CheckCircle2 } from 'lucide-react';
 
 type WorkerCardProps = {
   worker: WorkerProfile;
@@ -55,7 +55,7 @@ export default function WorkerCard({ worker }: WorkerCardProps) {
                 {worker.location}
             </div>
              <div className="flex items-center gap-1 font-semibold text-primary">
-                <DollarSign className="w-4 h-4" />
+                <span className="font-bold">₹</span>
                 {worker.hourlyRate}/hr
             </div>
         </CardFooter>

@@ -16,7 +16,7 @@ const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 export default function WorkersPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSkill, setSelectedSkill] = useState('all');
-  const [maxRate, setMaxRate] = useState(200);
+  const [maxRate, setMaxRate] = useState(5000);
   const [minRating, setMinRating] = useState(0);
 
   const filteredWorkers = useMemo(() => {
@@ -32,11 +32,11 @@ export default function WorkersPage() {
   const resetFilters = () => {
     setSearchTerm('');
     setSelectedSkill('all');
-    setMaxRate(200);
+    setMaxRate(5000);
     setMinRating(0);
   };
   
-  const hasActiveFilters = searchTerm || selectedSkill !== 'all' || maxRate < 200 || minRating > 0;
+  const hasActiveFilters = searchTerm || selectedSkill !== 'all' || maxRate < 5000 || minRating > 0;
 
   return (
     <div className="container mx-auto py-12 px-4">
@@ -71,11 +71,11 @@ export default function WorkersPage() {
             </Select>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Max Rate: ${maxRate}/hr</label>
+              <label className="text-sm font-medium">Max Rate: ₹{maxRate}/hr</label>
               <Slider
-                min={0}
-                max={200}
-                step={5}
+                min={500}
+                max={5000}
+                step={100}
                 value={[maxRate]}
                 onValueChange={value => setMaxRate(value[0])}
               />
