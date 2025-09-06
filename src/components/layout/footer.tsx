@@ -8,12 +8,6 @@ import Image from "next/image";
 const footerLinks = {
   company: [
     { name: "About us", href: "#" },
-    { name: "Investor Relations", href: "#" },
-    { name: "Terms & conditions", href: "#" },
-    { name: "Privacy policy", href: "#" },
-    { name: "Anti-discrimination policy", href: "#" },
-    { name: "ESG Impact", href: "#" },
-    { name: "Careers", href: "#" },
   ],
   customers: [
     { name: "seva setu reviews", href: "#" },
