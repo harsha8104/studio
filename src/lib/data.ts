@@ -1,5 +1,13 @@
 import { type WorkerProfile, type Testimonial } from './types';
 
+function createDeterministicRandom(seed: number) {
+  let state = seed;
+  return function() {
+    const x = Math.sin(state++) * 10000;
+    return x - Math.floor(x);
+  };
+}
+
 export const workers: WorkerProfile[] = [
   {
     id: '1',
@@ -100,6 +108,9 @@ export const workers: WorkerProfile[] = [
   },
   ...Array.from({ length: 96 }, (_, i) => {
     const id = (i + 5).toString();
+    const seed = i + 5;
+    const random = createDeterministicRandom(seed);
+
     const names = [
       'Ravi Kumar', 'Lakshmi Patel', 'Suresh Menon', 'Geetha Rao', 'Prakash Nair', 'Sita Iyer',
       'Murali Krishna', 'Deepa Reddy', 'Ganesh Pillai', 'Kavita Kumar', 'Vijay Mohan', 'Anitha Shenoy',
@@ -151,39 +162,41 @@ export const workers: WorkerProfile[] = [
       ['Basement Waterproofing', 'Wall Dampness Treatment'],
     ];
     const availabilities: ('Full-time' | 'Part-time' | 'Weekends only')[] = ['Full-time', 'Part-time', 'Weekends only'];
-    const random = (arr: any[]) => arr[Math.floor(Math.random() * arr.length)];
-    const hourlyRate = Math.floor(Math.random() * (3000 - 800 + 1)) + 800;
-    const averageRating = Math.round((Math.random() * (5 - 3.5) + 3.5) * 10) / 10;
-    const totalReviews = Math.floor(Math.random() * 200) + 10;
+    const randomChoice = (arr: any[]) => arr[Math.floor(random() * arr.length)];
+    const hourlyRate = Math.floor(random() * (3000 - 800 + 1)) + 800;
+    const averageRating = Math.round((random() * (5 - 3.5) + 3.5) * 10) / 10;
+    const totalReviews = Math.floor(random() * 200) + 10;
 
-    const workerSkills = random(skills);
+    const workerSkills = randomChoice(skills);
+    const reviewAuthors = ['Sanjay', 'Priya', 'Amit', 'Sunita'];
 
     return {
       id,
       name: names[i % names.length],
       avatarUrl: `https://picsum.photos/seed/worker-${id}/200`,
-      location: random(locations),
+      location: randomChoice(locations),
       hourlyRate,
       bio: `Experienced and reliable professional specializing in ${workerSkills.join(', ')}. Committed to providing top-notch service and customer satisfaction.`,
       skills: workerSkills,
-      specialties: random(specialties),
-      experience: `${Math.floor(Math.random() * 18) + 2} Years Experience`,
+      specialties: randomChoice(specialties),
+      experience: `${Math.floor(random() * 18) + 2} Years Experience`,
       averageRating,
       totalReviews,
-      verificationStatus: Math.random() > 0.3,
-      licenses: Math.random() > 0.5 ? [`Trade License #${Math.floor(Math.random() * 90000) + 10000}`] : [],
+      verificationStatus: random() > 0.3,
+      licenses: random() > 0.5 ? [`Trade License #${Math.floor(random() * 90000) + 10000}`] : [],
       portfolio: [
         { url: `https://picsum.photos/seed/work-${id}-a/400`, caption: 'Recent Project', hint: 'home repair' },
         { url: `https://picsum.photos/seed/work-${id}-b/400`, caption: 'Completed Work', hint: 'construction work' },
         { url: `https://picsum.photos/seed/work-${id}-c/400`, caption: 'Customer Site', hint: 'house interior' },
       ],
       reviews: [
-        { id: `r-${id}-1`, author: random(['Sanjay', 'Priya', 'Amit', 'Sunita']), rating: Math.round((Math.random() * (5 - 4) + 4) * 10) / 10, comment: 'Did a great job, very efficient and professional.', date: `2023-0${Math.floor(Math.random() * 9) + 1}-${Math.floor(Math.random() * 28) + 1}` },
+        { id: `r-${id}-1`, author: randomChoice(reviewAuthors), rating: Math.round((random() * (5 - 4) + 4) * 10) / 10, comment: 'Did a great job, very efficient and professional.', date: `2023-0${Math.floor(random() * 9) + 1}-${String(Math.floor(random() * 28) + 1).padStart(2, '0')}` },
       ],
-      availability: random(availabilities),
+      availability: randomChoice(availabilities),
     };
   })
 ];
+
 
 export const testimonials: Testimonial[] = [
     {
