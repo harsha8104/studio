@@ -49,7 +49,7 @@ export default function WorkerProfilePage({ params }: WorkerProfilePageProps) {
                                         <Star className="w-4 h-4" /> {worker.averageRating.toFixed(1)} ({worker.totalReviews} reviews)
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <span className="font-bold">₹</span> {worker.hourlyRate}/hr
+                                        <span className="font-bold">₹</span>{worker.hourlyRate}/hr
                                     </div>
                                 </div>
                                 <p className="mt-4 text-foreground/80">{worker.bio}</p>
