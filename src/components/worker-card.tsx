@@ -55,7 +55,7 @@ export default function WorkerCard({ worker }: WorkerCardProps) {
                 {worker.location}
             </div>
              <div className="flex items-center gap-1 font-semibold text-primary">
-                <span className="font-bold text-lg">₹</span>{worker.hourlyRate}/hr
+                <span className="font-bold text-lg">INR {worker.hourlyRate}/hr</span>
             </div>
         </CardFooter>
       </Card>
