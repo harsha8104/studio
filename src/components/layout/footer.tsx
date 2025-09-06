@@ -15,7 +15,7 @@ const footerLinks = {
     { name: "Contact us", href: "#" },
   ],
   professionals: [
-    { name: "Register as a professional", href: "https://docs.google.com/forms", target: "_blank", rel: "noopener noreferrer" },
+    { name: "Register as a professional", href: "https://docs.google.com/forms/d/e/1FAIpQLSdgZrUbPkRy4L47a56mZ3U_lxeEYxU_RrgfEFLRvccLXqJkMw/viewform?usp=sharing&ouid=107320834078395475702", target: "_blank", rel: "noopener noreferrer" },
   ],
 };
 
