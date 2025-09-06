@@ -11,7 +11,6 @@ const footerLinks = {
   ],
   customers: [
     { name: "seva setu reviews", href: "/reviews" },
-    { name: "Categories near you", href: "#" },
     { name: "Contact us", href: "#" },
   ],
   professionals: [
