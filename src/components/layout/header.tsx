@@ -1,4 +1,5 @@
 
+
 "use client"
 
 import Link from "next/link"
@@ -7,7 +8,7 @@ import { SevaSetuLogo } from "@/components/icons"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
-import { Menu, Settings } from "lucide-react"
+import { Menu, Settings, User } from "lucide-react"
 
 const navItems = [
   { href: "/workers", label: "Workers" },
@@ -55,6 +56,13 @@ export default function Header() {
           <Button asChild>
             <Link href="/signup">Sign Up</Link>
           </Button>
+           <Link href="/account" className={cn(
+            "transition-colors hover:text-foreground/80 ml-4",
+            pathname === "/account" ? "text-foreground" : "text-foreground/60"
+          )}>
+            <User className="h-5 w-5" />
+            <span className="sr-only">Account</span>
+          </Link>
            <Link href="/settings" className={cn(
             "transition-colors hover:text-foreground/80 ml-4",
             pathname === "/settings" ? "text-foreground" : "text-foreground/60"
@@ -81,6 +89,10 @@ export default function Header() {
                 </Link>
                 <nav className="flex flex-col gap-6 text-lg font-medium">
                   <NavLinks />
+                   <Link href="/account" className={cn(
+                    "transition-colors hover:text-foreground/80",
+                    pathname === "/account" ? "text-foreground" : "text-foreground/60"
+                    )}>Account</Link>
                    <Link href="/settings" className={cn(
                     "transition-colors hover:text-foreground/80",
                     pathname === "/settings" ? "text-foreground" : "text-foreground/60"
