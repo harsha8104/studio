@@ -90,14 +90,6 @@ export default function Footer() {
                         <Linkedin className="h-5 w-5 text-muted-foreground hover:text-primary transition-colors" />
                     </Link>
                 </div>
-                <div className="flex flex-col sm:flex-row lg:flex-col gap-4 mt-4">
-                    <Link href="#" aria-label="Download on the App Store">
-                        <Image src="/placeholders/app-store.svg" alt="Download on the App Store" width={120} height={40} />
-                    </Link>
-                     <Link href="#" aria-label="Get it on Google Play">
-                        <Image src="/placeholders/google-play.svg" alt="Get it on Google Play" width={135} height={40} />
-                    </Link>
-                </div>
             </div>
 
         </div>
