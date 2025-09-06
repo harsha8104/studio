@@ -3,8 +3,9 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Bell, Palette, Lock, User } from "lucide-react";
+import { Bell, Palette, Lock, User, Languages } from "lucide-react";
 import Link from "next/link";
+import LanguageSwitcher from "@/components/language-switcher";
 
 export default function SettingsPage() {
   return (
@@ -44,6 +45,19 @@ export default function SettingsPage() {
               </Label>
               <Switch id="dark-mode-switch" />
             </div>
+          </CardContent>
+        </Card>
+        
+        {/* Language Settings */}
+        <Card>
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+              <Languages className="h-6 w-6" /> Language
+            </CardTitle>
+            <CardDescription>Choose your preferred language for the application.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <LanguageSwitcher />
           </CardContent>
         </Card>
 

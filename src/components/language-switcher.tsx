@@ -1,0 +1,52 @@
+
+"use client";
+
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useState } from "react";
+
+const languages = [
+    { value: "en", label: "English" },
+    { value: "hi", label: "हिंदी (Hindi)" },
+    { value: "te", label: "తెలుగు (Telugu)" },
+    { value: "ta", label: "தமிழ் (Tamil)" },
+    { value: "bn", label: "বাংলা (Bengali)" },
+    { value: "kn", label: "ಕನ್ನಡ (Kannada)" },
+    { value: "ml", label: "മലയാളം (Malayalam)" },
+    { value: "mr", label: "मराठी (Marathi)" },
+    { value: "gu", label: "ગુજરાતી (Gujarati)" },
+    { value: "pa", label: "ਪੰਜਾਬੀ (Punjabi)" },
+    { value: "or", label: "ଓଡ଼ିଆ (Odia)" },
+];
+
+export default function LanguageSwitcher() {
+  const [selectedLanguage, setSelectedLanguage] = useState("en");
+
+  // In a real app, this would trigger a language change
+  const handleLanguageChange = (value: string) => {
+    setSelectedLanguage(value);
+    console.log("Language changed to:", value);
+    // Here you would typically use a library like next-i18next
+    // to change the locale and store the preference.
+  };
+
+  return (
+    <Select value={selectedLanguage} onValueChange={handleLanguageChange}>
+      <SelectTrigger className="w-full md:w-[280px]">
+        <SelectValue placeholder="Select a language" />
+      </SelectTrigger>
+      <SelectContent>
+        {languages.map((lang) => (
+          <SelectItem key={lang.value} value={lang.value}>
+            {lang.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
+  );
+}
