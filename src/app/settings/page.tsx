@@ -6,9 +6,8 @@ import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Bell, Palette, Lock, User, Languages, LifeBuoy, ChevronRight, Briefcase, CreditCard, ShieldCheck, ShieldAlert } from "lucide-react";
+import { Bell, Palette, Lock, User, LifeBuoy, ChevronRight, Briefcase, CreditCard, ShieldCheck, ShieldAlert } from "lucide-react";
 import Link from "next/link";
-import LanguageSwitcher from "@/components/language-switcher";
 import { useTheme } from "next-themes";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
@@ -100,19 +99,6 @@ export default function SettingsPage() {
           </CardContent>
         </Card>
         
-        {/* Language Settings */}
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-              <Languages className="h-6 w-6" /> Language
-            </CardTitle>
-            <CardDescription>Choose your preferred language for the application.</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <LanguageSwitcher />
-          </CardContent>
-        </Card>
-
         {/* Notification Settings */}
         <Card>
           <CardHeader>
@@ -203,4 +189,3 @@ export default function SettingsPage() {
     </div>
   );
 }
-
