@@ -68,7 +68,7 @@ export default function Chatbot() {
         onClick={() => setIsOpen(true)}
         aria-label="Open Chatbot"
       >
-        <Bot className="h-8 w-8" />
+        <MessageSquare className="h-8 w-8" />
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col p-0">
