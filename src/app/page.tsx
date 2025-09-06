@@ -89,7 +89,7 @@ export default function Home() {
           <div className="grid md:grid-cols-3 gap-8">
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://picsum.photos/seed/professional-worker/600/400"
+                    src="https://picsum.photos/seed/construction-worker/600/400"
                     alt="A professional worker on a construction site"
                     width={600}
                     height={400}
