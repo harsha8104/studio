@@ -30,13 +30,38 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
+          <div className="grid grid-cols-2 gap-4 rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
-              src="https://picsum.photos/seed/home-hero/1200/800"
-              alt="A firm handshake symbolizing a trusted agreement"
-              data-ai-hint="handshake agreement"
-              fill
-              className="object-cover"
+              src="https://picsum.photos/seed/salon-service/600/600"
+              alt="Salon service at home"
+              data-ai-hint="salon woman"
+              width={600}
+              height={600}
+              className="object-cover w-full h-full"
+             />
+              <Image
+              src="https://picsum.photos/seed/massage-service/600/600"
+              alt="Man receiving a massage"
+              data-ai-hint="man massage"
+              width={600}
+              height={600}
+              className="object-cover w-full h-full"
+             />
+              <Image
+              src="https://picsum.photos/seed/kitchen-repair/600/600"
+              alt="Technician repairing a kitchen chimney"
+              data-ai-hint="kitchen repair"
+              width={600}
+              height={600}
+              className="object-cover w-full h-full"
+             />
+              <Image
+              src="https://picsum.photos/seed/ac-repair/600/600"
+              alt="Technician cleaning an air conditioner"
+              data-ai-hint="ac repair"
+              width={600}
+              height={600}
+              className="object-cover w-full h-full"
              />
           </div>
         </div>
