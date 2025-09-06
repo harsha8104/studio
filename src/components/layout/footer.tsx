@@ -11,7 +11,7 @@ const footerLinks = {
   ],
   customers: [
     { name: "seva setu reviews", href: "/reviews" },
-    { name: "Contact us", href: "#" },
+    { name: "Contact us", href: "#footer" },
   ],
   professionals: [
     { name: "Register as a professional", href: "https://docs.google.com/forms/d/e/1FAIpQLSdgZrUbPkRy4L47a56mZ3U_lxeEYxU_RrgfEFLRvccLXqJkMw/viewform?usp=sharing&ouid=107320834078395475702", target: "_blank", rel: "noopener noreferrer" },
@@ -21,7 +21,7 @@ const footerLinks = {
 
 export default function Footer() {
   return (
-    <footer className="border-t bg-secondary/50">
+    <footer id="footer" className="border-t bg-secondary/50">
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Company Links */}
