@@ -27,12 +27,15 @@ const languages = [
 export default function LanguageSwitcher() {
   const [selectedLanguage, setSelectedLanguage] = useState("en");
 
-  // In a real app, this would trigger a language change
+  // In a real app, this would trigger a language change.
+  // This is a placeholder for the actual implementation.
   const handleLanguageChange = (value: string) => {
     setSelectedLanguage(value);
     console.log("Language changed to:", value);
-    // Here you would typically use a library like next-i18next
-    // to change the locale and store the preference.
+    // To fully implement translations, you would typically use a library
+    // like `next-i18next` or `react-i18next`. You would then use its
+    // functions here to change the application's locale and store the
+    // user's preference in localStorage or a cookie.
   };
 
   return (
