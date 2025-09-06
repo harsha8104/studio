@@ -10,7 +10,7 @@ const footerLinks = {
     { name: "About us", href: "#" },
   ],
   customers: [
-    { name: "seva setu reviews", href: "#" },
+    { name: "seva setu reviews", href: "/reviews" },
     { name: "Categories near you", href: "#" },
     { name: "Contact us", href: "#" },
   ],
