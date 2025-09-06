@@ -13,6 +13,7 @@ const navItems = [
   { href: "/workers", label: "Workers" },
   { href: "/ai-match", label: "AI Match" },
   { href: "/diy-advisor", label: "DIY Advisor" },
+  { href: "/estimator", label: "Estimator" },
 ];
 
 export default function HeaderClient() {
