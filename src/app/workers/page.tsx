@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, Scissors, Brush, User } from 'lucide-react';
+import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, User, Brush, PersonStanding } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -19,7 +19,7 @@ import Image from 'next/image';
 const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 
 const serviceCategories = [
-  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: Scissors, hint: "woman salon" },
+  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: PersonStanding, hint: "woman salon" },
   { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: User, hint: "man salon" },
   { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
@@ -72,8 +72,17 @@ export default function WorkersPage() {
   };
 
   if (!isMounted) {
-    return null; // Or a loading spinner
+    // Render a placeholder or null on the server to avoid hydration errors
+    return (
+      <div className="container mx-auto py-12 px-4">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold">What are you looking for?</h1>
+        </div>
+        {/* You can add skeleton loaders here */}
+      </div>
+    );
   }
+
 
   return (
     <div className="container mx-auto py-12 px-4">
