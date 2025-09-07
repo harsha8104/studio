@@ -86,8 +86,8 @@ export default function WorkersPage() {
            <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group flex flex-col items-center gap-2" title={category.name}>
               <Card className="p-4 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full">
                 <category.icon className="h-2/5 w-2/5 text-primary" />
+                <span className="text-xs font-extrabold text-muted-foreground group-hover:text-primary transition-colors mt-2">{category.name}</span>
               </Card>
-              <span className="text-xs font-bold text-muted-foreground group-hover:text-primary transition-colors">{category.name}</span>
            </button>
         ))}
       </div>
