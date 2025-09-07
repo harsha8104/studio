@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { useState, useMemo, useEffect } from 'react';
@@ -10,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, Scissors, Brush } from 'lucide-react';
+import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, Scissors, Brush, User } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -19,7 +20,7 @@ const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 
 const serviceCategories = [
   { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: Scissors, hint: "woman salon" },
-  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: Scissors, hint: "man salon" },
+  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: User, hint: "man salon" },
   { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
   { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer },
