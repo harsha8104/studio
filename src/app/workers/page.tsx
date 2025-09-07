@@ -87,7 +87,7 @@ export default function WorkersPage() {
               <Card className="p-4 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full">
                 <category.icon className="h-2/5 w-2/5 text-primary" />
               </Card>
-              <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors">{category.name}</span>
+              <span className="text-xs font-bold text-muted-foreground group-hover:text-primary transition-colors">{category.name}</span>
            </button>
         ))}
       </div>
