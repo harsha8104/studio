@@ -16,9 +16,11 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import Link from "next/link"
 import { auth } from "@/lib/firebase";
-import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, OAuthProvider } from "firebase/auth";
+import { signInWithEmailAndPassword, signInWithPopup, GoogleAuthProvider, OAuthProvider, RecaptchaVerifier, signInWithPhoneNumber, ConfirmationResult } from "firebase/auth";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "@/components/ui/separator";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Phone, Mail } from "lucide-react";
 
 const GoogleIcon = () => (
   <svg className="mr-2 h-4 w-4" viewBox="0 0 48 48">
@@ -41,6 +43,9 @@ const MicrosoftIcon = () => (
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [phone, setPhone] = useState("");
+  const [otp, setOtp] = useState("");
+  const [confirmationResult, setConfirmationResult] = useState<ConfirmationResult | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isSocialLoading, setIsSocialLoading] = useState<"google" | "microsoft" | null>(null);
   const [isMounted, setIsMounted] = useState(false);
@@ -49,9 +54,14 @@ export default function LoginPage() {
 
   useEffect(() => {
     setIsMounted(true);
+    if (!("recaptchaVerifier" in window)) {
+        (window as any).recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+          'size': 'invisible'
+        });
+    }
   }, []);
 
-  const handleLogin = async (e: React.FormEvent) => {
+  const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
     try {
@@ -68,6 +78,44 @@ export default function LoginPage() {
       setIsLoading(false);
     }
   };
+  
+  const handlePhoneLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    try {
+        const appVerifier = (window as any).recaptchaVerifier;
+        const result = await signInWithPhoneNumber(auth, `+91${phone}`, appVerifier);
+        setConfirmationResult(result);
+        toast({ title: "OTP Sent", description: "Please check your phone for the OTP." });
+    } catch (error: any) {
+         toast({
+            variant: "destructive",
+            title: "Failed to send OTP",
+            description: error.message,
+        });
+    } finally {
+        setIsLoading(false);
+    }
+  }
+  
+  const handleVerifyOtp = async (e: React.FormEvent) => {
+      e.preventDefault();
+      if (!confirmationResult) return;
+      setIsLoading(true);
+      try {
+          await confirmationResult.confirm(otp);
+          toast({ title: "Success", description: "Logged in successfully!" });
+          router.push("/account");
+      } catch (error: any) {
+           toast({
+              variant: "destructive",
+              title: "Login Failed",
+              description: "Invalid OTP. Please try again.",
+          });
+      } finally {
+        setIsLoading(false);
+      }
+  }
 
   const handleSocialLogin = async (providerName: "google" | "microsoft") => {
     setIsSocialLoading(providerName);
@@ -94,34 +142,80 @@ export default function LoginPage() {
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-200px)] bg-secondary/50 py-12 px-4">
+      <div id="recaptcha-container"></div>
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl">Welcome Back!</CardTitle>
           <CardDescription>Log in to access your account and bookings.</CardDescription>
         </CardHeader>
-        <form onSubmit={handleLogin}>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
-              <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading || !!isSocialLoading} />
-            </div>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <Label htmlFor="password">Password</Label>
-                <Link href="#" className="text-sm font-medium text-primary hover:underline">
-                  Forgot password?
-                </Link>
-              </div>
-              <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} disabled={isLoading || !!isSocialLoading} />
-            </div>
-          </CardContent>
-          <CardFooter className="flex flex-col gap-4">
-            <Button type="submit" className="w-full" disabled={isLoading || !!isSocialLoading}>
-              {isLoading ? "Logging in..." : "Log In"}
-            </Button>
-          </CardFooter>
-        </form>
-
+        <Tabs defaultValue="email" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+                <TabsTrigger value="email"><Mail className="mr-2"/>Email</TabsTrigger>
+                <TabsTrigger value="phone"><Phone className="mr-2"/>Phone</TabsTrigger>
+            </TabsList>
+            <TabsContent value="email">
+                <form onSubmit={handleEmailLogin}>
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} disabled={isLoading || !!isSocialLoading} />
+                    </div>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between">
+                        <Label htmlFor="password">Password</Label>
+                        <Link href="#" className="text-sm font-medium text-primary hover:underline">
+                          Forgot password?
+                        </Link>
+                      </div>
+                      <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} disabled={isLoading || !!isSocialLoading} />
+                    </div>
+                  </CardContent>
+                  <CardFooter className="flex flex-col gap-4">
+                    <Button type="submit" className="w-full" disabled={isLoading || !!isSocialLoading}>
+                      {isLoading ? "Logging in..." : "Log In"}
+                    </Button>
+                  </CardFooter>
+                </form>
+            </TabsContent>
+            <TabsContent value="phone">
+                 { !confirmationResult ? (
+                    <form onSubmit={handlePhoneLogin}>
+                        <CardContent className="space-y-4">
+                             <div className="space-y-2">
+                                <Label htmlFor="phone">Phone Number</Label>
+                                <div className="flex items-center gap-2">
+                                    <span className="p-2 border rounded-md bg-muted">+91</span>
+                                    <Input id="phone" type="tel" placeholder="Your 10-digit number" required value={phone} onChange={(e) => setPhone(e.target.value)} disabled={isLoading}/>
+                                </div>
+                             </div>
+                        </CardContent>
+                         <CardFooter>
+                            <Button type="submit" className="w-full" disabled={isLoading || phone.length !== 10}>
+                              {isLoading ? "Sending OTP..." : "Send OTP"}
+                            </Button>
+                         </CardFooter>
+                    </form>
+                 ) : (
+                    <form onSubmit={handleVerifyOtp}>
+                        <CardContent className="space-y-4">
+                             <div className="space-y-2">
+                                <Label htmlFor="otp">Enter OTP</Label>
+                                <Input id="otp" type="text" placeholder="6-digit code" required value={otp} onChange={(e) => setOtp(e.target.value)} disabled={isLoading}/>
+                             </div>
+                        </CardContent>
+                         <CardFooter className="flex-col gap-2">
+                            <Button type="submit" className="w-full" disabled={isLoading || otp.length !== 6}>
+                              {isLoading ? "Verifying..." : "Verify OTP & Log In"}
+                            </Button>
+                            <Button variant="link" onClick={() => setConfirmationResult(null)}>
+                                Back
+                            </Button>
+                         </CardFooter>
+                    </form>
+                 )}
+            </TabsContent>
+        </Tabs>
+        
         <div className="px-6 pb-6">
             <div className="relative my-4">
                 <Separator />
@@ -150,3 +244,5 @@ export default function LoginPage() {
     </div>
   )
 }
+
+    
