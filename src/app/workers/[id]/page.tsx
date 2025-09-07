@@ -1,3 +1,6 @@
+
+"use client";
+
 import { workers } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -9,16 +12,26 @@ import { CheckCircle2, Star, MapPin, Award, MessageSquare } from 'lucide-react';
 import StarRating from '@/components/star-rating';
 import { Calendar } from '@/components/ui/calendar';
 import { Separator } from '@/components/ui/separator';
+import { useEffect, useState } from 'react';
 
 type WorkerProfilePageProps = {
   params: { id: string };
 };
 
 export default function WorkerProfilePage({ params }: WorkerProfilePageProps) {
+  const [isMounted, setIsMounted] = useState(false);
   const worker = workers.find((w) => w.id === params.id);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   if (!worker) {
     notFound();
+  }
+  
+  if (!isMounted) {
+    return null;
   }
 
   return (

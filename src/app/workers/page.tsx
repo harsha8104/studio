@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { workers as allWorkers } from '@/lib/data';
 import { type WorkerProfile } from '@/lib/types';
 import WorkerCard from '@/components/worker-card';
@@ -30,10 +30,15 @@ const serviceCategories = [
 
 
 export default function WorkersPage() {
+  const [isMounted, setIsMounted] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedSkill, setSelectedSkill] = useState('all');
   const [maxRate, setMaxRate] = useState(5000);
   const [minRating, setMinRating] = useState(0);
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   const filteredWorkers = useMemo(() => {
     return allWorkers.filter(worker => {
@@ -60,6 +65,9 @@ export default function WorkersPage() {
     setSelectedSkill(skill);
   };
 
+  if (!isMounted) {
+    return null; // Or a loading spinner
+  }
 
   return (
     <div className="container mx-auto py-12 px-4">

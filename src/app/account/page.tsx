@@ -17,10 +17,12 @@ import { Skeleton } from "@/components/ui/skeleton";
 export default function AccountPage() {
   const [user, setUser] = useState<FirebaseUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
   const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
+    setIsMounted(true);
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
       if (currentUser) {
         setUser(currentUser);
@@ -46,7 +48,7 @@ export default function AccountPage() {
     }
   };
 
-  if (isLoading) {
+  if (!isMounted || isLoading) {
     return (
        <div className="container mx-auto max-w-4xl py-12 px-4">
         <h1 className="text-3xl md:text-4xl font-bold mb-8">My Account</h1>
