@@ -19,14 +19,14 @@ import Image from 'next/image';
 const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 
 const serviceCategories = [
-  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: PersonStanding, hint: "woman salon" },
-  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: 'image', hint: "barber" },
-  { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
-  { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
-  { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer },
-  { name: "Water Purifier", href: "/workers?skill=Appliance%20Repair", icon: Droplets },
-  { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush },
-  { name: "Wall Makeover", href: "/workers?skill=Carpentry", icon: Brush, hint: "wall panels" },
+  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: PersonStanding, hint: "woman salon", imageUrl: "https://images.unsplash.com/photo-1560066982-239f6718331e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3b21hbiUyMHNhbG9ufGVufDB8fHx8MTc1NzM3NjQ0NHww&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: 'image', hint: "barber", imageUrl: "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8YmFyYmVyfGVufDB8fHx8MTc1NzIxNTcwMXww&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind, hint: "ac repair", imageUrl: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYXJiZXJ8ZW58MHx8fHwxNzU3MjE1NzAxfDA&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan, hint: "cleaning", imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbGVhbmluZ3xlbnwwfHx8fDE3NTczNzY1MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer, hint: "plumber", imageUrl: "https://images.unsplash.com/photo-1749532125405-70950966b0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbHVtYmVyfGVufDB8fHx8MTc1NzE2NzIxMXww&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Water Purifier", href: "/workers?skill=Appliance%20Repair", icon: Droplets, hint: "water purifier", imageUrl: "https://images.unsplash.com/photo-1609339732310-5f75f324e9ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YXRlciUyMHB1cmlmaWVyfGVufDB8fHx8MTc1NzM3NjU2NHww&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush, hint: "painting", imageUrl: "https://images.unsplash.com/photo-1596706917178-3a372199a0d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWludGluZ3xlbnwwfHx8fDE3NTczNzY1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Wall Makeover", href: "/workers?skill=Carpentry", icon: Brush, hint: "wall panels", imageUrl: "https://images.unsplash.com/photo-1558901929-05f30e9d6d53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YWxsJTIwcGFuZWxzfGVufDB8fHx8MTc1NzM3NjYwOHww&ixlib=rb-4.1.0&q=80&w=1080" },
 ];
 
 
@@ -93,14 +93,11 @@ export default function WorkersPage() {
       {/* Category Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-6 mb-12">
         {serviceCategories.map((category) => (
-           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group flex flex-col items-center gap-2" title={category.name}>
-              <Card className="p-4 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full">
-                {category.icon === 'image' ? (
-                  <Image src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8YmFyYmVyfGVufDB8fHx8MTc1NzIxNTcwMXww&ixlib=rb-4.1.0&q=80&w=1080" alt={category.name} width={200} height={200} className="object-cover w-full h-full rounded-md" data-ai-hint={category.hint} />
-                ) : (
-                  <category.icon className="h-2/5 w-2/5 text-primary" />
-                )}
-                <span className="text-xs font-extrabold text-muted-foreground group-hover:text-primary transition-colors mt-2">{category.name}</span>
+           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group" title={category.name}>
+              <Card className="p-0 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full overflow-hidden rounded-lg relative">
+                <Image src={category.imageUrl} alt={category.name} fill className="object-cover w-full h-full" data-ai-hint={category.hint} />
+                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
+                 <span className="absolute bottom-2 text-xs font-extrabold text-white transition-colors text-center px-1">{category.name}</span>
               </Card>
            </button>
         ))}
