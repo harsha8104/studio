@@ -20,7 +20,7 @@ const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 
 const serviceCategories = [
   { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: PersonStanding, hint: "woman salon" },
-  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: 'image', hint: "man salon" },
+  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: 'image', hint: "barber" },
   { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
   { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer },
@@ -96,7 +96,7 @@ export default function WorkersPage() {
            <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group flex flex-col items-center gap-2" title={category.name}>
               <Card className="p-4 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full">
                 {category.icon === 'image' ? (
-                  <Image src={`https://picsum.photos/seed/${category.hint}/200`} alt={category.name} width={200} height={200} className="object-cover w-full h-full rounded-md" data-ai-hint={category.hint} />
+                  <Image src="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8YmFyYmVyfGVufDB8fHx8MTc1NzIxNTcwMXww&ixlib=rb-4.1.0&q=80&w=1080" alt={category.name} width={200} height={200} className="object-cover w-full h-full rounded-md" data-ai-hint={category.hint} />
                 ) : (
                   <category.icon className="h-2/5 w-2/5 text-primary" />
                 )}
