@@ -38,6 +38,11 @@ export default function WorkersPage() {
 
   useEffect(() => {
     setIsMounted(true);
+    const params = new URLSearchParams(window.location.search);
+    const skill = params.get('skill');
+    if (skill) {
+        setSelectedSkill(skill);
+    }
   }, []);
 
   const filteredWorkers = useMemo(() => {
@@ -78,17 +83,11 @@ export default function WorkersPage() {
       {/* Category Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-6 mb-12">
         {serviceCategories.map((category) => (
-           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group relative overflow-hidden rounded-lg" title={category.name}>
-              <Card className="p-0 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70">
-                {category.icon ? (
-                  <category.icon className="h-2/5 w-2/5 text-primary" />
-                ) : (
-                  <div className="relative h-full w-full">
-                    {/* The `!` after category.iconUrl is a non-null assertion. This is safe because the logic ensures either icon or iconUrl exists. */}
-                    <Image src={category.iconUrl!} alt={category.name} fill className="object-cover" data-ai-hint={category.hint} />
-                  </div>
-                )}
+           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group flex flex-col items-center gap-2" title={category.name}>
+              <Card className="p-4 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full">
+                <category.icon className="h-2/5 w-2/5 text-primary" />
               </Card>
+              <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors">{category.name}</span>
            </button>
         ))}
       </div>
