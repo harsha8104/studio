@@ -9,6 +9,7 @@ import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu, Settings, User, Hammer } from "lucide-react"
 
 const navItems = [
+  { href: "/", label: "Home" },
   { href: "/workers", label: "Workers" },
   { href: "/ai-match", label: "AI Match" },
   { href: "/diy-advisor", label: "DIY Advisor" },
