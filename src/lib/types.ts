@@ -42,4 +42,6 @@ export type ServiceCategory = {
   name: string;
   slug: string;
   imageUrl: string;
-  hint: string
+  hint: string;
+  subServices: SubService[];
+};
