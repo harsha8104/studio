@@ -141,7 +141,7 @@ export default function Home() {
             </Card>
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden border-2 border-destructive/50">
                 <Image
-                    src="https://images.unsplash.com/photo-1626546849705-f29e2f771df9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxlbWVyZ2VuY3l8ZW58MHx8fHwxNzU3MjE0Mzk0fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                    src="https://images.unsplash.com/photo-1635990438528-d938eb06cf16?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyZWQlMjBhbmQlMjBibHVlJTIwZW1lcmdlbmN5fGVufDB8fHx8MTc1NzIxNDQ2M3ww&ixlib=rb-4.1.0&q=80&w=1080"
                     alt="Emergency vehicle lights"
                     width={600}
                     height={400}
