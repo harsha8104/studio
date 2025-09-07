@@ -49,7 +49,7 @@ export default function Home() {
               className="object-cover w-full h-full"
              />
               <Image
-              src="https://images.unsplash.com/photo-1601001815894-4bb6c81416d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNHx8Z2FyZGVuaW5nJTIwfGVufDB8fHx8MTc1NzIxNTQ0Mnww&ixlib=rb-4.1.0&q=80&w=1080"
+              src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8d29ya2VyfGVufDB8fHx8MTc1NzIxNDI3MXww&ixlib=rb-4.1.0&q=80&w=1080"
               alt="Gardener tending to plants"
               data-ai-hint="gardening"
               width={600}
