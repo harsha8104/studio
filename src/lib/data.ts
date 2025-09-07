@@ -283,7 +283,7 @@ export const serviceCategoriesData: ServiceCategory[] = [
     {
       name: "AC & Appliance Repair",
       slug: "ac-appliance-repair",
-      imageUrl: "https://images.unsplash.com/photo-1603114595741-e60bf9486e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcHBsaWFuY2UlMjByZXBhaXJ8ZW58MHx8fHwxNzU3MjE4MTcxfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      imageUrl: "https://images.unsplash.com/photo-1603114595741-e60bf9486e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcHBsaWFuY2UlMjByZXBhaXJ8ZW58MHx8fHwxNzU3MjE4MTcxfDA&ixlib=rb-4.1.0&q=80&w=1080",
       hint: "ac repair",
       subServices: [
         { name: "AC Service & Repair", skill: "AC Service & Repair" },
@@ -308,7 +308,7 @@ export const serviceCategoriesData: ServiceCategory[] = [
     {
       name: "Electrician, Plumber & Carpenter",
       slug: "electrician-plumber-carpenter",
-      imageUrl: "https://images.unsplash.com/photo-1611021061285-16c871740efa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      imageUrl: "https://images.unsplash.com/photo-1611021061285-16c871740efa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib=rb-4.1.0&q=80&w=1080",
       hint: "plumber",
       subServices: [
         { name: "Plumbing Services", skill: "Plumbing" },
@@ -319,7 +319,7 @@ export const serviceCategoriesData: ServiceCategory[] = [
     {
       name: "Water Purifier",
       slug: "water-purifier",
-      imageUrl: "https://images.unsplash.com/photo-1662460149789-5aebed905701?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8d2F0ZXIlMjBwdXJpZmllciUyMG1hY2hpbmV8ZW58MHx8fHwxNzU3MjE5ODkwfDA&ixlib-rb-4.1.0&q=80&w=1080",
+      imageUrl: "https://images.unsplash.com/photo-1662460149789-5aebed905701?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8d2F0ZXIlMjBwdXJpZmllciUyMG1hY2hpbmV8ZW58MHx8fHwxNzU3MjE5ODkwfDA&ixlib=rb-4.1.0&q=80&w=1080",
       hint: "water purifier",
       subServices: [
         { name: "Water Purifier Repair", skill: "Appliance Repair" },
@@ -329,7 +329,7 @@ export const serviceCategoriesData: ServiceCategory[] = [
     {
       name: "Painting & Waterproofing",
       slug: "painting-waterproofing",
-      imageUrl: "https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxN3x8JTIwd2F0ZXJwcm9vZmluZyUyMHdvcmtlcnxlbnwwfHx8fDE3NTcyMTk3Mjl8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      imageUrl: "https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxN3x8JTIwd2F0ZXJwcm9vZmluZyUyMHdvcmtlcnxlbnwwfHx8fDE3NTcyMTk3Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080",
       hint: "painting",
       subServices: [
         { name: "Interior & Exterior Painting", skill: "Painting" },
@@ -339,7 +339,7 @@ export const serviceCategoriesData: ServiceCategory[] = [
     {
       name: "Wall Makeover",
       slug: "wall-makeover",
-      imageUrl: "https://images.unsplash.com/photo-1751732255007-509152a6ceadf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3YWxsJTIwbWFrZW92ZXIlMjB8ZW58MHx8fHwxNzU3MjE5OTc2fDA&ixlib-rb-4.1.0&q=80&w=1080",
+      imageUrl: "https://images.unsplash.com/photo-1569350080887-dd38c27caad0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyMHx8d2FsbHxlbnwwfHx8fDE3NTcyNTgzODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       hint: "wall makeover",
       subServices: [
         { name: "Wallpaper Installation", skill: "Carpentry" },
