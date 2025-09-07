@@ -116,7 +116,7 @@ export default function WorkersPage() {
             </Select>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Max Rate: ₹{maxRate}/hr</label>
+              <label className="text-sm font-medium">Max Rate: INR {maxRate}/hr</label>
               <Slider
                 min={500}
                 max={5000}
