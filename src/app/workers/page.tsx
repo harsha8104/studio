@@ -91,14 +91,14 @@ export default function WorkersPage() {
       </div>
 
       {/* Category Section */}
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-4 md:gap-6 mb-12">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-4 gap-y-6 mb-12">
         {serviceCategories.map((category) => (
            <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group" title={category.name}>
-              <Card className="p-0 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full overflow-hidden rounded-lg relative">
+              <Card className="p-0 aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full overflow-hidden rounded-lg relative">
                 <Image src={category.imageUrl} alt={category.name} fill className="object-cover w-full h-full" data-ai-hint={category.hint} />
-                <div className="absolute inset-0 bg-black/40 group-hover:bg-black/60 transition-colors"></div>
-                 <span className="absolute bottom-2 text-xs font-extrabold text-white transition-colors text-center px-1">{category.name}</span>
+                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
               </Card>
+              <span className="mt-2 text-xs font-bold text-foreground transition-colors group-hover:text-primary">{category.name}</span>
            </button>
         ))}
       </div>
@@ -186,5 +186,3 @@ export default function WorkersPage() {
     </div>
   );
 }
-
-    
