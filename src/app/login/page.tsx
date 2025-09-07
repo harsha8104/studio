@@ -54,12 +54,15 @@ export default function LoginPage() {
 
   useEffect(() => {
     setIsMounted(true);
-    if (!("recaptchaVerifier" in window)) {
+  }, []);
+
+  useEffect(() => {
+    if (isMounted && !("recaptchaVerifier" in window)) {
         (window as any).recaptchaVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
           'size': 'invisible'
         });
     }
-  }, []);
+  }, [isMounted]);
 
   const handleEmailLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -142,12 +145,12 @@ export default function LoginPage() {
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-200px)] bg-secondary/50 py-12 px-4">
-      <div id="recaptcha-container"></div>
       <Card className="w-full max-w-md shadow-2xl">
         <CardHeader className="text-center">
           <CardTitle className="text-3xl">Welcome Back!</CardTitle>
           <CardDescription>Log in to access your account and bookings.</CardDescription>
         </CardHeader>
+        <div id="recaptcha-container"></div>
         <Tabs defaultValue="email" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
                 <TabsTrigger value="email"><Mail className="mr-2"/>Email</TabsTrigger>
