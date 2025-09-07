@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -69,17 +70,18 @@ export default function WorkersPage() {
       {/* Category Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-4 gap-4 md:gap-6 mb-12">
         {serviceCategories.map((category) => (
-           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group">
-              <Card className="p-4 md:p-6 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70">
+           <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group relative overflow-hidden rounded-lg">
+              <Card className="p-0 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70">
                 {category.icon ? (
-                  <category.icon className="h-12 w-12 text-primary mb-2" />
+                  <category.icon className="h-2/5 w-2/5 text-primary" />
                 ) : (
-                  <div className="relative h-16 w-16 mb-2">
-                    <Image src={category.iconUrl!} alt={category.name} fill className="object-contain" data-ai-hint={category.hint} />
+                  <div className="relative h-full w-full">
+                    <Image src={category.iconUrl!} alt={category.name} fill className="object-cover" data-ai-hint={category.hint} />
+                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
                   </div>
                 )}
               </Card>
-              <h3 className="mt-3 font-semibold text-sm md:text-base text-foreground group-hover:text-primary transition-colors">{category.name}</h3>
+              <h3 className="absolute bottom-3 left-3 right-3 font-semibold text-sm md:text-base text-white text-left transition-colors">{category.name}</h3>
            </button>
         ))}
       </div>
