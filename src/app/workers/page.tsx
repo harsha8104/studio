@@ -25,7 +25,7 @@ const serviceCategories = [
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan, hint: "cleaning", imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbGVhbmluZ3xlbnwwfHx8fDE3NTczNzY1MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer, hint: "plumber", imageUrl: "https://images.unsplash.com/photo-1749532125405-70950966b0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbHVtYmVyfGVufDB8fHx8MTc1NzE2NzIxMXww&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Water Purifier", href: "/workers?skill=Appliance%20Repair", icon: Droplets, hint: "water purifier", imageUrl: "https://images.unsplash.com/photo-1609339732310-5f75f324e9ea?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YXRlciUyMHB1cmlmaWVyfGVufDB8fHx8MTc1NzM3NjU2NHww&ixlib=rb-4.1.0&q=80&w=1080" },
-  { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush, hint: "painting", imageUrl: "https://images.unsplash.com/photo-1596706917178-3a372199a0d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWludGluZ3xlbnwwfHx8fDE3NTczNzY1ODZ8MA&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush, hint: "painting", imageUrl: "https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxN3x8JTIwd2F0ZXJwcm9vZmluZyUyMHdvcmtlcnxlbnwwfHx8fDE3NTcyMTk3Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Wall Makeover", href: "/workers?skill=Carpentry", icon: Brush, hint: "wall panels", imageUrl: "https://images.unsplash.com/photo-1558901929-05f30e9d6d53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx3YWxsJTIwcGFuZWxzfGVufDB8fHx8MTc1NzM3NjYwOHww&ixlib=rb-4.1.0&q=80&w=1080" },
 ];
 
@@ -142,7 +142,7 @@ export default function WorkersPage() {
                 max={5000}
                 step={100}
                 value={[maxRate]}
-                onValueChange={value => setMaxRate(value[0])}
+                onValueChange={(value) => setMaxRate(value[0])}
               />
             </div>
             
@@ -153,7 +153,7 @@ export default function WorkersPage() {
                 max={5}
                 step={0.5}
                 value={[minRating]}
-                onValueChange={value => setMinRating(value[0])}
+                onValueChange={(value) => setMinRating(value[0])}
               />
             </div>
           </div>
