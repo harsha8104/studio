@@ -57,7 +57,7 @@ export default function Home() {
               className="object-cover w-full h-full"
              />
               <Image
-              src="https://picsum.photos/seed/ac-repair/600/600"
+              src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYXJiZXJ8ZW58MHx8fHwxNzU3MjE1NzAxfDA&ixlib=rb-4.1.0&q=80&w=1080"
               alt="Technician cleaning an air conditioner"
               data-ai-hint="ac repair"
               width={600}
