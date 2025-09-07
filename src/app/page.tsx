@@ -33,9 +33,9 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-4 rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
              <Image
-              src="https://picsum.photos/seed/salon-service/600/600"
-              alt="Salon service at home"
-              data-ai-hint="salon woman"
+              src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbHVtYmVyfGVufDB8fHx8MTc1NzE2NzIxMXww&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Plumber working on pipes"
+              data-ai-hint="plumber"
               width={600}
               height={600}
               className="object-cover w-full h-full"
