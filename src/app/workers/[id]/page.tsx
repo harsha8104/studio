@@ -1,6 +1,4 @@
 
-"use client";
-
 import { workers } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
@@ -18,20 +16,11 @@ type WorkerProfilePageProps = {
   params: { id: string };
 };
 
-export default function WorkerProfilePage({ params }: WorkerProfilePageProps) {
-  const [isMounted, setIsMounted] = useState(false);
+export default async function WorkerProfilePage({ params }: WorkerProfilePageProps) {
   const worker = workers.find((w) => w.id === params.id);
-
-  useEffect(() => {
-    setIsMounted(true);
-  }, []);
 
   if (!worker) {
     notFound();
-  }
-  
-  if (!isMounted) {
-    return null;
   }
 
   return (
