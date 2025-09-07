@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan } from 'lucide-react';
+import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, Scissors, Brush } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -18,14 +18,14 @@ import Image from 'next/image';
 const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 
 const serviceCategories = [
-  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", iconUrl: "https://t4.ftcdn.net/jpg/05/58/61/80/360_F_558618034_mCImS6fgm5c2yT2sGd3gO9aJzst0M3g0.jpg", hint: "woman salon" },
-  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", iconUrl: "https://t4.ftcdn.net/jpg/02/11/49/22/360_F_211492237_tE5rD9G4a1Vq1s51iA6sS3iA6i2u3W3X.jpg", hint: "man salon" },
+  { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: Scissors, hint: "woman salon" },
+  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: Scissors, hint: "man salon" },
   { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
   { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer },
   { name: "Water Purifier", href: "/workers?skill=Appliance%20Repair", icon: Droplets },
   { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush },
-  { name: "Wall Makeover", href: "/workers?skill=Carpentry", iconUrl: "https://t4.ftcdn.net/jpg/05/85/91/37/360_F_585913749_09W2z3b0n2tI36b1sB2c3cWbC9q9a3aX.jpg", hint: "wall panels" },
+  { name: "Wall Makeover", href: "/workers?skill=Carpentry", icon: Brush, hint: "wall panels" },
 ];
 
 
@@ -84,6 +84,7 @@ export default function WorkersPage() {
                   <category.icon className="h-2/5 w-2/5 text-primary" />
                 ) : (
                   <div className="relative h-full w-full">
+                    {/* The `!` after category.iconUrl is a non-null assertion. This is safe because the logic ensures either icon or iconUrl exists. */}
                     <Image src={category.iconUrl!} alt={category.name} fill className="object-cover" data-ai-hint={category.hint} />
                   </div>
                 )}
