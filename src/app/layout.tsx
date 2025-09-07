@@ -39,10 +39,17 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="relative flex min-h-screen flex-col">
-            <Header />
-            <main className="flex-1">{children}</main>
-            <Footer />
+          <div className="relative flex min-h-screen flex-col bg-background/90" style={{
+            backgroundImage: "url('https://picsum.photos/seed/features-bg/1920/1080')",
+            backgroundAttachment: 'fixed',
+            backgroundSize: 'cover',
+          }}>
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm z-0"></div>
+            <div className="relative z-10 flex min-h-screen flex-col">
+              <Header />
+              <main className="flex-1">{children}</main>
+              <Footer />
+            </div>
           </div>
           <Chatbot />
           <Toaster />

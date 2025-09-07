@@ -78,16 +78,7 @@ export default function Home() {
 
       {/* Features Section */}
       <section className="relative w-full py-16 md:py-24">
-        <div className="absolute inset-0 z-0">
-            <Image
-                src="https://picsum.photos/seed/features-bg/1920/1080"
-                alt="Abstract background"
-                fill
-                className="object-cover"
-                data-ai-hint="abstract texture"
-            />
-            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
-        </div>
+        
         <div className="container relative z-10 mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">How Seva Setu Works for You</h2>
@@ -170,16 +161,7 @@ export default function Home() {
 
       {/* Testimonials Section */}
       <section className="relative w-full py-16 md:py-24">
-        <div className="absolute inset-0 z-0">
-            <Image
-                src="https://picsum.photos/seed/testimonials-bg/1920/1080"
-                alt="Abstract background for testimonials"
-                fill
-                className="object-cover"
-                data-ai-hint="abstract texture"
-            />
-            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
-        </div>
+        
         <div className="container relative z-10 mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">Trusted by Homeowners</h2>

@@ -21,16 +21,7 @@ const footerLinks = {
 export default function Footer() {
   return (
     <footer id="footer" className="relative border-t">
-       <div className="absolute inset-0 z-0">
-            <Image
-                src="https://picsum.photos/seed/features-bg/1920/400"
-                alt="Abstract background for footer"
-                fill
-                className="object-cover"
-                data-ai-hint="abstract texture"
-            />
-            <div className="absolute inset-0 bg-background/90"></div>
-        </div>
+       
       <div className="container relative z-10 mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
             {/* Company Links */}
