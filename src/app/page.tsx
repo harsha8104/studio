@@ -31,7 +31,7 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="grid grid-cols-2 grid-rows-2 gap-4 rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last h-96 lg:h-auto">
+          <div className="grid grid-cols-2 gap-4 rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last h-96 lg:h-auto">
              <div className="col-span-1 row-span-1">
                  <Image
                   src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbHVtYmVyfGVufDB8fHx8MTc1NzE2NzIxMXww&ixlib=rb-4.1.0&q=80&w=1080"
@@ -42,13 +42,13 @@ export default function Home() {
                   className="object-cover w-full h-full"
                  />
              </div>
-              <div className="col-span-1 row-span-2">
+              <div className="col-span-1 row-span-1">
                   <Image
                   src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib=rb-4.1.0&q=80&w=1080"
                   alt="Carpenter working on wood"
                   data-ai-hint="carpenter"
                   width={600}
-                  height={800}
+                  height={600}
                   className="object-cover w-full h-full"
                  />
               </div>
@@ -61,6 +61,16 @@ export default function Home() {
                   height={600}
                   className="object-cover w-full h-full"
                  />
+              </div>
+              <div className="col-span-1 row-span-1">
+                <Image
+                  src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbGVhbmluZ3xlbnwwfHx8fDE3NTczNzY1MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                  alt="A person cleaning a window"
+                  data-ai-hint="cleaning person"
+                  width={600}
+                  height={600}
+                  className="object-cover w-full h-full"
+                />
               </div>
           </div>
         </div>
