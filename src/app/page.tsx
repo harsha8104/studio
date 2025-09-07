@@ -16,7 +16,7 @@ export default function Home() {
         <div className="container mx-auto grid lg:grid-cols-2 gap-12 items-center px-4 py-20 md:py-32">
           <div className="flex flex-col gap-4 text-center lg:text-left">
             <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
-              <span className="block"><span className="text-primary font-headline">Seva</span> <span className="font-headline">Setu</span></span>
+              <span className="block"><span className="text-primary font-headline">Seva</span> <span className="font-headline text-accent">Setu</span></span>
               <span className="block text-2xl md:text-4xl text-muted-foreground font-normal mt-2">The Bridge to Service You Can Trust</span>
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto lg:mx-0">
@@ -38,7 +38,7 @@ export default function Home() {
               data-ai-hint="plumber"
               width={600}
               height={600}
-              className="object-cover w-full h-full"
+              className="object-cover w-full h-full aspect-square"
              />
               <Image
               src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib=rb-4.1.0&q=80&w=1080"
@@ -46,7 +46,7 @@ export default function Home() {
               data-ai-hint="carpenter"
               width={600}
               height={600}
-              className="object-cover w-full h-full"
+              className="object-cover w-full h-full aspect-square"
              />
               <Image
               src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8d29ya2VyfGVufDB8fHx8MTc1NzIxNDI3MXww&ixlib=rb-4.1.0&q=80&w=1080"
@@ -54,7 +54,7 @@ export default function Home() {
               data-ai-hint="gardening"
               width={600}
               height={600}
-              className="object-cover w-full h-full"
+              className="object-cover w-full h-full aspect-square"
              />
               <Image
               src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYXJiZXJ8ZW58MHx8fHwxNzU3MjE1NzAxfDA&ixlib=rb-4.1.0&q=80&w=1080"
@@ -62,7 +62,7 @@ export default function Home() {
               data-ai-hint="ac repair"
               width={600}
               height={600}
-              className="object-cover w-full h-full"
+              className="object-cover w-full h-full aspect-square"
              />
           </div>
         </div>
