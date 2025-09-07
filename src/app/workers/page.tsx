@@ -11,7 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Slider } from '@/components/ui/slider';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, User, Brush, PersonStanding } from 'lucide-react';
+import { Search, ListFilter, X, Sparkles, Paintbrush, Hammer, Droplets, Plug, Wind, SprayCan, User, Brush, PersonStanding, Scissors } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -20,7 +20,7 @@ const allSkills = Array.from(new Set(allWorkers.flatMap(w => w.skills)));
 
 const serviceCategories = [
   { name: "Women's Salon & Spa", href: "/workers?skill=Salon", icon: PersonStanding, hint: "woman salon" },
-  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: User, hint: "man salon" },
+  { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: 'image', hint: "man salon" },
   { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind },
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan },
   { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer },
@@ -95,7 +95,11 @@ export default function WorkersPage() {
         {serviceCategories.map((category) => (
            <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group flex flex-col items-center gap-2" title={category.name}>
               <Card className="p-4 flex flex-col items-center justify-center aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full">
-                <category.icon className="h-2/5 w-2/5 text-primary" />
+                {category.icon === 'image' ? (
+                  <Image src={`https://picsum.photos/seed/${category.hint}/200`} alt={category.name} width={200} height={200} className="object-cover w-full h-full rounded-md" data-ai-hint={category.hint} />
+                ) : (
+                  <category.icon className="h-2/5 w-2/5 text-primary" />
+                )}
                 <span className="text-xs font-extrabold text-muted-foreground group-hover:text-primary transition-colors mt-2">{category.name}</span>
               </Card>
            </button>
