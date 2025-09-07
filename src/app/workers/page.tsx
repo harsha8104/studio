@@ -96,10 +96,12 @@ export default function WorkersPage() {
            <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group" title={category.name}>
               <Card className="p-0 aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full overflow-hidden rounded-lg">
                 <div className="relative w-full h-full">
-                  <Image src={category.imageUrl} alt={category.name} fill className="object-cover w-full h-full" data-ai-hint={category.hint} />
+                  <Image src={category.imageUrl} alt={category.name} fill className="object-cover w-full h-full transition-transform duration-300 group-hover:scale-105" data-ai-hint={category.hint} />
+                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center p-2">
+                        <span className="text-xs font-extrabold text-white transition-colors group-hover:text-primary">{category.name}</span>
+                   </div>
                 </div>
               </Card>
-              <span className="mt-2 text-xs font-extrabold text-foreground transition-colors group-hover:text-primary">{category.name}</span>
            </button>
         ))}
       </div>
