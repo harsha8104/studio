@@ -94,11 +94,12 @@ export default function WorkersPage() {
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-x-4 gap-y-6 mb-12">
         {serviceCategories.map((category) => (
            <button key={category.name} onClick={() => handleCategoryClick(category.href.split("=")[1])} className="text-center group" title={category.name}>
-              <Card className="p-0 aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full overflow-hidden rounded-lg relative">
-                <Image src={category.imageUrl} alt={category.name} fill className="object-cover w-full h-full" data-ai-hint={category.hint} />
-                <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors"></div>
+              <Card className="p-0 aspect-square transition-all duration-300 hover:shadow-xl hover:-translate-y-1 bg-secondary/30 hover:bg-secondary/70 w-full overflow-hidden rounded-lg">
+                <div className="relative w-full h-full">
+                  <Image src={category.imageUrl} alt={category.name} fill className="object-cover w-full h-full" data-ai-hint={category.hint} />
+                </div>
               </Card>
-              <span className="mt-2 text-xs font-bold text-foreground transition-colors group-hover:text-primary">{category.name}</span>
+              <span className="mt-2 text-xs font-extrabold text-foreground transition-colors group-hover:text-primary">{category.name}</span>
            </button>
         ))}
       </div>
@@ -141,7 +142,7 @@ export default function WorkersPage() {
                 max={5000}
                 step={100}
                 value={[maxRate]}
-                onValueChange={value => setMaxRate(value[0])}
+                onValue-change={value => setMaxRate(value[0])}
               />
             </div>
             
