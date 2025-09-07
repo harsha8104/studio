@@ -90,7 +90,7 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://picsum.photos/seed/find-pro/600/400"
+                    src="https://images.unsplash.com/photo-1672748341520-6a839e6c05bb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b3JrZXJ8ZW58MHx8fHwxNzU3MjE0MjcxfDA&ixlib=rb-4.1.0&q=80&w=1080"
                     alt="A professional worker with tools"
                     width={600}
                     height={400}
