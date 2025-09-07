@@ -14,7 +14,8 @@ export const workers: WorkerProfile[] = [
     name: 'Arjun Kumar',
     avatarUrl: 'https://picsum.photos/seed/plumber-guy/200',
     location: 'Chennai, TN',
-    hourlyRate: 1500,
+    minRate: 1200,
+    maxRate: 1800,
     bio: 'Licensed Master Plumber with over 15 years of experience in residential and commercial plumbing. No job is too big or too small.',
     skills: ['Plumbing', 'Pipe Fitting', 'Drain Cleaning', 'Water Heater Installation'],
     specialties: ['Leak Detection', 'Emergency Repairs'],
@@ -39,7 +40,8 @@ export const workers: WorkerProfile[] = [
     name: 'Priya Sharma',
     avatarUrl: 'https://picsum.photos/seed/electrician-gal/200',
     location: 'Bengaluru, KA',
-    hourlyRate: 2000,
+    minRate: 1800,
+    maxRate: 2500,
     bio: 'Certified Electrician specializing in smart home installations and custom lighting solutions. Passionate about safety and modern technology.',
     skills: ['Electrical Wiring', 'Lighting Installation', 'Smart Home Setup', 'Panel Upgrades'],
     specialties: ['EV Charger Installation', 'Home Automation'],
@@ -63,7 +65,8 @@ export const workers: WorkerProfile[] = [
     name: 'Vikram Singh',
     avatarUrl: 'https://picsum.photos/seed/painter-man/200',
     location: 'Hyderabad, TG',
-    hourlyRate: 1000,
+    minRate: 800,
+    maxRate: 1200,
     bio: 'Professional painter with a keen eye for detail and a commitment to quality finishes. I treat every home like it\'s my own.',
     skills: ['Interior Painting', 'Exterior Painting', 'Drywall Repair', 'Color Consulting'],
     specialties: ['Cabinet Refinishing', 'Faux Finishes'],
@@ -87,7 +90,8 @@ export const workers: WorkerProfile[] = [
     name: 'Ananya Reddy',
     avatarUrl: 'https://picsum.photos/seed/handy-woman/200',
     location: 'Kochi, KL',
-    hourlyRate: 1200,
+    minRate: 1000,
+    maxRate: 1500,
     bio: 'All-around handywoman for all your home repair and assembly needs. Efficient, reliable, and friendly service guaranteed.',
     skills: ['Furniture Assembly', 'TV Mounting', 'General Repairs', 'Carpentry'],
     specialties: ['Custom Shelving', 'Deck Repair'],
@@ -163,7 +167,8 @@ export const workers: WorkerProfile[] = [
     ];
     const availabilities: ('Full-time' | 'Part-time' | 'Weekends only')[] = ['Full-time', 'Part-time', 'Weekends only'];
     const randomChoice = (arr: any[]) => arr[Math.floor(random() * arr.length)];
-    const hourlyRate = Math.floor(random() * (3000 - 800 + 1)) + 800;
+    const minRate = Math.floor(random() * (2000 - 500 + 1)) + 500;
+    const maxRate = minRate + Math.floor(random() * (1500 - 300 + 1)) + 300;
     const averageRating = Math.round((random() * (5 - 3.5) + 3.5) * 10) / 10;
     const totalReviews = Math.floor(random() * 200) + 10;
 
@@ -175,7 +180,8 @@ export const workers: WorkerProfile[] = [
       name: names[i % names.length],
       avatarUrl: `https://picsum.photos/seed/worker-${id}/200`,
       location: randomChoice(locations),
-      hourlyRate,
+      minRate,
+      maxRate,
       bio: `Experienced and reliable professional specializing in ${workerSkills.join(', ')}. Committed to providing top-notch service and customer satisfaction.`,
       skills: workerSkills,
       specialties: randomChoice(specialties),

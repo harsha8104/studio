@@ -3,7 +3,8 @@ export type WorkerProfile = {
   name: string;
   avatarUrl: string;
   location: string;
-  hourlyRate: number;
+  minRate: number;
+  maxRate: number;
   bio: string;
   skills: string[];
   specialties: string[];

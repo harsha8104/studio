@@ -23,7 +23,7 @@ const serviceCategories = [
   { name: "Men's Salon & Massage", href: "/workers?skill=Salon", icon: 'image', hint: "barber", imageUrl: "https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8YmFyYmVyfGVufDB8fHx8MTc1NzIxNTcwMXww&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "AC & Appliance Repair", href: "/workers?skill=AC%20Service%20%26%20Repair", icon: Wind, hint: "ac repair", imageUrl: "https://images.unsplash.com/photo-1603114595741-e60bf9486e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhcHBsaWFuY2UlMjByZXBhaXJ8ZW58MHx8fHwxNzU3MjE4MTcxfDA&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Cleaning & Pest Control", href: "/workers?skill=Cleaning", icon: SprayCan, hint: "cleaning", imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjbGVhbmluZ3xlbnwwfHx8fDE3NTczNzY1MDZ8MA&ixlib=rb-4.1.0&q=80&w=1080" },
-  { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer, hint: "carpenter", imageUrl: "https://images.unsplash.com/photo-1611021061285-16c871740efa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib=rb-4.1.0&q=80&w=1080" },
+  { name: "Electrician, Plumber & Carpenter", href: "/workers?skill=Plumbing", icon: Hammer, hint: "plumber", imageUrl: "https://images.unsplash.com/photo-1562222496-431c20de74a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxlbGVjdHJpY2FpbiUyMGFuZCUyMHBsdW1iZXJ8ZW58MHx8fHwxNzU3MjIwMTQ1fDA&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Water Purifier", href: "/workers?skill=Appliance%20Repair", icon: Droplets, hint: "water purifier", imageUrl: "https://images.unsplash.com/photo-1662460149789-5aebed905701?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMXx8d2F0ZXIlMjBwdXJpZmllciUyMG1hY2hpbmV8ZW58MHx8fHwxNzU3MjE5ODkwfDA&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Painting & Waterproofing", href: "/workers?skill=Painting", icon: Paintbrush, hint: "painting", imageUrl: "https://images.unsplash.com/photo-1627669915725-d0c8a0002fce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxN3x8JTIwd2F0ZXJwcm9vZmluZyUyMHdvcmtlcnxlbnwwfHx8fDE3NTcyMTk3Mjl8MA&ixlib=rb-4.1.0&q=80&w=1080" },
   { name: "Wall Makeover", href: "/workers?skill=Carpentry", icon: Brush, hint: "wall makeover", imageUrl: "https://images.unsplash.com/photo-1751732255007-50915a6ceadf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3YWxsJTIwbWFrZW92ZXIlMjB8ZW58MHx8fHwxNzU3MjE5OTc2fDA&ixlib=rb-4.1.0&q=80&w=1080" },
@@ -51,7 +51,7 @@ export default function WorkersPage() {
       const searchLower = searchTerm.toLowerCase();
       const matchesSearch = worker.name.toLowerCase().includes(searchLower) || worker.location.toLowerCase().includes(searchLower) || worker.skills.some(s => s.toLowerCase().includes(searchLower));
       const matchesSkill = selectedSkill === 'all' || worker.skills.includes(selectedSkill);
-      const matchesRate = worker.hourlyRate <= maxRate;
+      const matchesRate = worker.maxRate <= maxRate;
       const matchesRating = worker.averageRating >= minRating;
       return matchesSearch && matchesSkill && matchesRate && matchesRating;
     });
@@ -138,7 +138,7 @@ export default function WorkersPage() {
             </Select>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium">Max Rate: INR {maxRate}/hr</label>
+              <label className="text-sm font-medium">Max Rate: INR {maxRate}</label>
               <Slider
                 min={500}
                 max={5000}

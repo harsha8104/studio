@@ -43,7 +43,7 @@ export default async function WorkerProfilePage({ params }: WorkerProfilePagePro
                                         <span>Verified Professional</span>
                                     </div>
                                 )}
-                                <div className="flex items-center gap-4 text-muted-foreground mt-2 justify-center sm:justify-start">
+                                <div className="flex items-center gap-4 text-muted-foreground mt-2 justify-center sm:justify-start flex-wrap">
                                     <div className="flex items-center gap-1">
                                         <MapPin className="w-4 h-4" /> {worker.location}
                                     </div>
@@ -51,7 +51,7 @@ export default async function WorkerProfilePage({ params }: WorkerProfilePagePro
                                         <Star className="w-4 h-4" /> {worker.averageRating.toFixed(1)} ({worker.totalReviews} reviews)
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <span className="font-bold">INR {worker.hourlyRate}/hr</span>
+                                        <span className="font-bold">INR {worker.minRate} - {worker.maxRate}</span>
                                     </div>
                                 </div>
                                 <p className="mt-4 text-foreground/80">{worker.bio}</p>
@@ -134,7 +134,7 @@ export default async function WorkerProfilePage({ params }: WorkerProfilePagePro
                 <div className="lg:col-span-1 space-y-6">
                     <Card className="shadow-lg sticky top-24">
                         <CardHeader>
-                            <CardTitle className="text-center text-2xl">INR {worker.hourlyRate}<span className="text-base font-normal text-muted-foreground">/hour</span></CardTitle>
+                            <CardTitle className="text-center text-2xl">INR {worker.minRate} - {worker.maxRate}<span className="text-base font-normal text-muted-foreground">/hr</span></CardTitle>
                         </CardHeader>
                         <CardContent className="flex flex-col items-center">
                             <p className="text-muted-foreground text-sm text-center mb-4">Check availability and book your service.</p>
