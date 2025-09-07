@@ -124,7 +124,7 @@ export default function Home() {
             </Card>
              <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://images.unsplash.com/photo-1677756119517-756a188d2d94?q=80&w=600&h=400&auto=format&fit=crop"
+                    src="https://images.unsplash.com/photo-1716637644831-e046c73be197?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxhaXxlbnwwfHx8fDE3NTcxOTY0MDN8MA&ixlib=rb-4.1.0&q=80&w=1080"
                     alt="Abstract AI brain"
                     width={600}
                     height={400}
