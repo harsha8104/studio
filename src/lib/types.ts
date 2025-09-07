@@ -32,3 +32,14 @@ export type Testimonial = {
     rating: number;
     quote: string;
 }
+
+export type SubService = {
+  name: string;
+  skill: string;
+};
+
+export type ServiceCategory = {
+  name: string;
+  slug: string;
+  imageUrl: string;
+  hint: string
