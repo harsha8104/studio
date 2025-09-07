@@ -142,7 +142,7 @@ export default function WorkersPage() {
                 max={5000}
                 step={100}
                 value={[maxRate]}
-                onValue-change={value => setMaxRate(value[0])}
+                onValueChange={value => setMaxRate(value[0])}
               />
             </div>
             
