@@ -90,12 +90,12 @@ export default function Home() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://images.unsplash.com/photo-1581888224137-dea6928645b4?q=80&w=600&h=400&auto=format&fit=crop"
+                    src="https://picsum.photos/seed/find-pro/600/400"
                     alt="A professional worker with tools"
                     width={600}
                     height={400}
                     className="w-full h-48 object-cover"
-                    data-ai-hint="construction worker"
+                    data-ai-hint="worker portrait"
                 />
               <CardHeader className="text-center">
                 <CardTitle>Find a Pro</CardTitle>
