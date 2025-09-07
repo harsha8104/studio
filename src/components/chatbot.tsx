@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from "react";
@@ -68,7 +69,7 @@ export default function Chatbot() {
         onClick={() => setIsOpen(true)}
         aria-label="Open Chatbot"
       >
-        <MessageSquare className="h-8 w-8" />
+        <Bot className="h-8 w-8" />
       </Button>
       <Sheet open={isOpen} onOpenChange={setIsOpen}>
         <SheetContent className="flex flex-col p-0">
