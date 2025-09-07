@@ -1,9 +1,12 @@
-import { serviceCategoriesData } from '@/lib/data';
+
+import { serviceCategoriesData, workers } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Card, CardContent } from '@/components/ui/card';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
+import { type WorkerProfile } from '@/lib/types';
+import { Button } from '@/components/ui/button';
 
 type ServicesPageProps = {
   params: { category: string };
@@ -15,6 +18,21 @@ export default function ServicesPage({ params }: ServicesPageProps) {
   if (!category) {
     notFound();
   }
+
+  const findBestWorkerForSkill = (skill: string): WorkerProfile | null => {
+    const matchingWorkers = workers.filter(worker => 
+      worker.skills.includes(skill) && 
+      (worker.availability === 'Full-time' || worker.availability === 'Part-time')
+    );
+
+    if (matchingWorkers.length === 0) {
+      return null;
+    }
+
+    matchingWorkers.sort((a, b) => b.averageRating - a.averageRating);
+
+    return matchingWorkers[0];
+  };
 
   return (
     <div className="bg-secondary/30">
@@ -34,16 +52,35 @@ export default function ServicesPage({ params }: ServicesPageProps) {
       <div className="container mx-auto px-4 py-12">
         <h2 className="text-2xl font-bold mb-6">Services Available</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {category.subServices.map((service) => (
-            <Link key={service.name} href={`/workers?skill=${encodeURIComponent(service.skill)}`}>
-              <Card className="group transition-all duration-300 hover:shadow-xl hover:border-primary">
-                <CardContent className="p-6 flex items-center justify-between">
+          {category.subServices.map((service) => {
+            const bestWorker = findBestWorkerForSkill(service.skill);
+            const href = bestWorker ? `/workers/${bestWorker.id}` : `/workers?skill=${encodeURIComponent(service.skill)}`;
+            
+            return (
+              <Card key={service.name} className="group transition-all duration-300 hover:shadow-xl hover:border-primary flex flex-col">
+                <CardContent className="p-6 flex-grow">
                   <span className="text-lg font-medium">{service.name}</span>
-                  <ChevronRight className="h-6 w-6 text-muted-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:text-primary" />
+                  {bestWorker ? (
+                    <p className="text-sm text-muted-foreground mt-2">
+                      Top Pro: {bestWorker.name} ({bestWorker.averageRating} ★)
+                    </p>
+                  ) : (
+                    <p className="text-sm text-muted-foreground mt-2">
+                      View available pros
+                    </p>
+                  )}
                 </CardContent>
+                <div className="p-6 pt-0">
+                  <Button asChild className="w-full">
+                    <Link href={href}>
+                      {bestWorker ? 'Book Now' : 'See Options'}
+                      <ChevronRight className="ml-2 h-4 w-4" />
+                    </Link>
+                  </Button>
+                </div>
               </Card>
-            </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </div>
