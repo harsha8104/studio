@@ -65,7 +65,7 @@ export default function Chatbot() {
   return (
     <>
       <Button
-        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-50"
+        className="fixed bottom-6 right-6 h-16 w-16 rounded-full shadow-2xl z-50 bg-gradient-to-br from-red-500 to-blue-600 hover:from-red-600 hover:to-blue-700 text-white"
         onClick={() => setIsOpen(true)}
         aria-label="Open Chatbot"
       >
