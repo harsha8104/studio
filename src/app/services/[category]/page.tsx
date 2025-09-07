@@ -1,8 +1,9 @@
 
+
 import { serviceCategoriesData, workers } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardFooter } from '@/components/ui/card';
 import { ChevronRight } from 'lucide-react';
 import Image from 'next/image';
 import { type WorkerProfile } from '@/lib/types';
@@ -70,14 +71,14 @@ export default function ServicesPage({ params }: ServicesPageProps) {
                     </p>
                   )}
                 </CardContent>
-                <div className="p-6 pt-0">
+                <CardFooter className="p-6 pt-0">
                   <Button asChild className="w-full">
                     <Link href={href}>
                       {bestWorker ? 'Book Now' : 'See Options'}
                       <ChevronRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
-                </div>
+                </CardFooter>
               </Card>
             );
           })}
