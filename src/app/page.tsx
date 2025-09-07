@@ -107,7 +107,7 @@ export default function Home() {
             </Card>
             <Card className="transform hover:-translate-y-2 transition-transform duration-300 shadow-md hover:shadow-xl bg-background/80 overflow-hidden">
                 <Image
-                    src="https://picsum.photos/seed/diy-advice/600/400"
+                    src="https://images.unsplash.com/photo-1581166397057-235af2b3c6dd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx0b29scyUyMHxlbnwwfHx8fDE3NTcyMTQzMzd8MA&ixlib=rb-4.1.0&q=80&w=1080"
                     alt="Person looking at instructions"
                     width={600}
                     height={400}
