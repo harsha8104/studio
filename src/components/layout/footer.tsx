@@ -23,7 +23,7 @@ export default function Footer() {
     <footer id="footer" className="relative border-t">
        <div className="absolute inset-0 z-0">
             <Image
-                src="https://picsum.photos/seed/footer-bg/1920/400"
+                src="https://picsum.photos/seed/features-bg/1920/400"
                 alt="Abstract background for footer"
                 fill
                 className="object-cover"
