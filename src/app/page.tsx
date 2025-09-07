@@ -49,9 +49,9 @@ export default function Home() {
               className="object-cover w-full h-full"
              />
               <Image
-              src="https://picsum.photos/seed/kitchen-repair/600/600"
-              alt="Technician repairing a kitchen chimney"
-              data-ai-hint="kitchen repair"
+              src="https://images.unsplash.com/photo-1601001815894-4bb6c81416d7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxNHx8Z2FyZGVuaW5nJTIwfGVufDB8fHx8MTc1NzIxNTQ0Mnww&ixlib=rb-4.1.0&q=80&w=1080"
+              alt="Gardener tending to plants"
+              data-ai-hint="gardening"
               width={600}
               height={600}
               className="object-cover w-full h-full"
