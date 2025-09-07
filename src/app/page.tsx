@@ -31,39 +31,37 @@ export default function Home() {
               </Button>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last">
-             <Image
-              src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbHVtYmVyfGVufDB8fHx8MTc1NzE2NzIxMXww&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Plumber working on pipes"
-              data-ai-hint="plumber"
-              width={600}
-              height={600}
-              className="object-cover w-full h-full aspect-square"
-             />
-              <Image
-              src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Carpenter working on wood"
-              data-ai-hint="carpenter"
-              width={600}
-              height={600}
-              className="object-cover w-full h-full aspect-square"
-             />
-              <Image
-              src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8d29ya2VyfGVufDB8fHx8MTc1NzIxNDI3MXww&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Gardener tending to plants"
-              data-ai-hint="gardening"
-              width={600}
-              height={600}
-              className="object-cover w-full h-full aspect-square"
-             />
-              <Image
-              src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxiYXJiZXJ8ZW58MHx8fHwxNzU3MjE1NzAxfDA&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Technician cleaning an air conditioner"
-              data-ai-hint="ac repair"
-              width={600}
-              height={600}
-              className="object-cover w-full h-full aspect-square"
-             />
+          <div className="grid grid-cols-2 grid-rows-2 gap-4 rounded-2xl overflow-hidden shadow-2xl order-first lg:order-last h-96 lg:h-auto">
+             <div className="col-span-1 row-span-1">
+                 <Image
+                  src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxwbHVtYmVyfGVufDB8fHx8MTc1NzE2NzIxMXww&ixlib=rb-4.1.0&q=80&w=1080"
+                  alt="Plumber working on pipes"
+                  data-ai-hint="plumber"
+                  width={600}
+                  height={600}
+                  className="object-cover w-full h-full"
+                 />
+             </div>
+              <div className="col-span-1 row-span-2">
+                  <Image
+                  src="https://images.unsplash.com/photo-1505798577917-a65157d3320a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjYXJwZW50ZXJ8ZW58MHx8fHwxNzU3MTY2Nzc0fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                  alt="Carpenter working on wood"
+                  data-ai-hint="carpenter"
+                  width={600}
+                  height={800}
+                  className="object-cover w-full h-full"
+                 />
+              </div>
+              <div className="col-span-1 row-span-1">
+                 <Image
+                  src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxM3x8d29ya2VyfGVufDB8fHx8MTc1NzIxNDI3MXww&ixlib=rb-4.1.0&q=80&w=1080"
+                  alt="Gardener tending to plants"
+                  data-ai-hint="gardening"
+                  width={600}
+                  height={600}
+                  className="object-cover w-full h-full"
+                 />
+              </div>
           </div>
         </div>
       </section>
