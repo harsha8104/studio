@@ -169,8 +169,18 @@ export default function Home() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="w-full py-16 md:py-24 bg-secondary/50">
-        <div className="container mx-auto px-4">
+      <section className="relative w-full py-16 md:py-24">
+        <div className="absolute inset-0 z-0">
+            <Image
+                src="https://picsum.photos/seed/testimonials-bg/1920/1080"
+                alt="Abstract background for testimonials"
+                fill
+                className="object-cover"
+                data-ai-hint="abstract texture"
+            />
+            <div className="absolute inset-0 bg-background/80 backdrop-blur-sm"></div>
+        </div>
+        <div className="container relative z-10 mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold">Trusted by Homeowners</h2>
             <p className="text-lg text-muted-foreground mt-2 max-w-3xl mx-auto">
